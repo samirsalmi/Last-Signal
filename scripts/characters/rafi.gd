@@ -6,7 +6,7 @@ extends CharacterBody2D
 ## move_left / move_right actions, which the keyboard (arrows, A/D) and the
 ## on-screen touch stick both drive.
 
-@export var walk_speed: float = 120.0
+@export var walk_speed: float = 100.0
 @export var acceleration: float = 900.0
 @export var friction: float = 1400.0
 ## Below this horizontal speed Rafi plays the idle animation.

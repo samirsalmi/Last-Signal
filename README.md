@@ -52,28 +52,38 @@ Rafi (CharacterBody2D)
 └─ AnimationPlayer (RESET, idle, walk)
 ```
 
-Each body part is a Sprite2D sitting under its Bone2D, so it follows the bone when the bone rotates. The animations only key bone rotations (plus the hip's height), never the sprites, so swapping an image doesn't touch the animations. Draw order is set with each part's **Z Index**, in the same order as the drawing.
+Each body part is a Sprite2D sitting under its Bone2D, so it follows the bone when the bone rotates. The animations only key bone rotations (plus the hip's height), never the sprites, so swapping an image doesn't touch the animations. Draw order is set with each part's **Z Index**.
 
-### The part images
+### Where the parts come from
 
-`assets/characters/rafi/parts/` holds the 15 images the rig uses. They come from `assets/characters/rafi/source/rafi_exploded_v3.jpg`: one full-body drawing of Rafi cut into pieces and spread apart. Because every piece comes from the same drawing, they all share one scale; the rig only moves them back together so the joints meet. (The earlier parts sheets are kept in the same folder but no longer used. Godot ignores that folder.)
+The 15 images in `assets/characters/rafi/parts/` were cut out of one intact drawing, `assets/characters/rafi/source/rafi_side_v4.jpg`: Rafi in side view, facing right, mid-stride, gun held forward. Every part keeps its exact size and position from that drawing, so the rest pose (the RESET animation) is the drawing itself. (The earlier sheets in the same folder are kept but no longer used. Godot ignores that folder.)
+
+How the joints stay hidden:
+
+- No outline was added along any cut.
+- The part that sits underneath at a joint is extended past the joint with a rounded end, filled with its own colours, so a turning joint never opens a gap. The part on top covers it: the collar covers the neck, the torso covers the back shoulder, the sleeve cuffs cover the elbows, the gloves cover the wrists, the pelvis covers the hips, the thighs cover the knees, and the trouser hems cover the boots.
+- Each thigh turns under a rounded hip, so nothing square swings out from under the belt. The tool pouch and its wrenches belong to the pelvis and hang over the near thigh.
+- Pivots sit at the real joint centres.
+
+"Front" parts are the near side (the gun arm and the leg stepping back in the drawing); "back" parts are the far side and are drawn about 12% darker.
 
 | File | Part | Joint it turns around |
 |---|---|---|
 | `head.png` | Head with cap | neck |
 | `torso.png` | Chest with overalls bib | waist |
-| `pelvis.png` | Waist with tool belt | the hip bone itself |
-| `upper_arm_front.png`, `upper_arm_back.png` | Upper arms (sleeves) | shoulder |
+| `pelvis.png` | Belt, tool pouch, top of the trousers | the hip bone itself |
+| `upper_arm_front.png`, `upper_arm_back.png` | Upper arms | shoulder |
 | `forearm_front.png`, `forearm_back.png` | Forearms | elbow |
 | `hand_front.png` | Gloved hand holding the revolver | wrist |
-| `hand_back.png` | Gloved hand | wrist |
-| `thigh_front.png`, `thigh_back.png` | Thighs | hip joint |
-| `shin_front.png`, `shin_back.png` | Shins | knee |
+| `hand_back.png` | Gloved fist | wrist |
+| `thigh_front.png`, `thigh_back.png` | Thighs | hip |
+| `shin_front.png`, `shin_back.png` | Shins with the trouser hem | knee |
 | `boot_front.png`, `boot_back.png` | Boots | ankle |
 
-"Front" is the gun side (on the right of the drawing), "back" the other side. A few pieces were joined in the drawing and were cut apart: the head from the torso (at the collar, with a bit of neck left under it so a head turn shows no gap), the gun-side upper arm from the torso (with a plain navy patch behind it), the gun-side forearm from the glove, and the back thigh from the pelvis (the wrenches stay on the pelvis, and the thigh behind them is filled with plain tan).
+### Animations
 
-The body is drawn facing the camera with the head turned right, so the walk is kept small: each leg lifts in turn and the arms swing a little.
+- **walk:** a run-and-gun walk. The gun arm stays level with only a small bob, the far arm swings, and the legs take full strides. The hip height is fitted frame by frame so a boot is always on the ground.
+- **idle:** feet under the body and the gun arm lowered a little.
 
 Rafi is about 322 pixels tall in the art and about 80 game pixels tall on screen.
 
