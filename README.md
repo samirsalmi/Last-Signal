@@ -2,7 +2,7 @@
 
 A 2D side-scrolling run-and-gun for phones, made with **Godot 4.8** (Mobile renderer).
 
-The first milestone is small: Rafi "Wrench", the junkyard mechanic, walks left and right on flat ground. Rafi is a cutout rig (separate body-part images on a Skeleton2D), currently drawn with placeholder shapes until the real art is ready.
+The first milestone is small: Rafi "Wrench", the junkyard mechanic, walks left and right on flat ground. Rafi is a cutout rig: separate body-part images on a Skeleton2D, animated with an AnimationPlayer.
 
 ## Running it
 
@@ -25,7 +25,8 @@ The right half of the screen is left free for the planned aim-and-shoot thumb.
 ## Project layout
 
 ```
-assets/characters/rafi/parts/   Rafi's 14 body-part images (placeholders for now)
+assets/characters/rafi/parts/   Rafi's 14 body-part images used by the rig
+assets/characters/rafi/source/  The original parts sheet (ignored by Godot)
 scenes/characters/rafi.tscn     Rafi: body, rig, animations
 scenes/levels/test_level.tscn   Flat ground, camera, touch controls (main scene)
 scenes/ui/touch_controls.tscn   Left-thumb walk stick
@@ -42,42 +43,44 @@ Rafi (CharacterBody2D)
 ├─ Visual (Node2D, scale 0.25; its x sign is the facing direction)
 │  └─ Skeleton2D
 │     └─ Hip ─ Pelvis
-│        ├─ ThighBack ─ ShinBack ─ BootBack
-│        ├─ Torso ─ TorsoPart
-│        │  ├─ UpperArmBack ─ ForearmBack
-│        │  ├─ Head ─ HeadPart
-│        │  └─ UpperArmFront ─ ForearmFront (+ HandSpare, hidden)
-│        └─ ThighFront ─ ShinFront ─ BootFront
+│        ├─ ThighBack ─ LowerLegBack
+│        ├─ ThighFront ─ LowerLegFront
+│        └─ Torso ─ TorsoPart
+│           ├─ UpperArmBack ─ ForearmBack ─ HandBack
+│           ├─ Head ─ HeadPart
+│           └─ UpperArmFront ─ ForearmFront ─ HandFront (+ HandSpare, hidden)
 └─ AnimationPlayer (RESET, idle, walk)
 ```
 
-Each body part is a Sprite2D sitting under its Bone2D, so it follows the bone when the bone rotates. The animations only key bone rotations (plus the hip's height), never the sprites, so swapping the images doesn't touch the animations.
+Each body part is a Sprite2D sitting under its Bone2D, so it follows the bone when the bone rotates. The animations only key bone rotations (plus the hip's height), never the sprites, so swapping an image doesn't touch the animations. Draw order is set with each part's **Z Index**: the back arm and back leg sit behind the body, the front arm in front of everything.
 
-### The 14 part images
+### The part images
 
-All in `assets/characters/rafi/parts/`:
+`assets/characters/rafi/parts/` holds the 14 parts the rig uses, cut out of the parts sheet in `assets/characters/rafi/source/rafi_parts_sheet.jpg` (kept as the original; Godot ignores that folder).
 
-| File | Part | Pivot (joint) |
+| File | Part | Joint it turns around |
 |---|---|---|
-| `head.png` | Head | bottom center (neck) |
-| `torso.png` | Torso | bottom center (waist) |
-| `pelvis.png` | Pelvis | center (hip) |
-| `upper_arm_front.png`, `upper_arm_back.png` | Upper arms | top center (shoulder) |
-| `forearm_front.png`, `forearm_back.png` | Forearm with hand | top center (elbow) |
-| `thigh_front.png`, `thigh_back.png` | Thighs | top center (hip joint) |
-| `shin_front.png`, `shin_back.png` | Shins | top center (knee) |
-| `boot_front.png`, `boot_back.png` | Boots | top, near the heel (ankle) |
-| `hand_spare.png` | Spare hand (hidden until needed) | wrist |
+| `head.png` | Head with cap | neck |
+| `torso.png` | Chest with overalls bib | waist |
+| `pelvis.png` | Waist with tool belt | the hip bone itself |
+| `upper_arm_front.png`, `upper_arm_back.png` | Upper arms | shoulder |
+| `forearm_front.png`, `forearm_back.png` | Forearms | elbow |
+| `hand_front.png` | Gloved hand holding the revolver | wrist |
+| `hand_back.png` | Gloved fist | wrist |
+| `hand_spare.png` | Open gloved hand, hidden until needed | wrist |
+| `thigh_front.png`, `thigh_back.png` | Thighs | hip joint |
+| `lower_leg_front.png`, `lower_leg_back.png` | Shin with the boot attached | knee |
 
-"Front" is the side nearer the camera, "back" the far side. Back parts are drawn behind the body, front parts in front of it.
+"Front" is the side nearer the camera. For now the boots are part of the lower legs, so the ankles don't bend. Separate boots can be added later as their own bones under the lower legs. The torso still has the short sleeve stubs from the sheet; the front one is covered by the front upper arm, and the back one reads as the far shoulder.
 
-### Swapping in the real art
+All parts are drawn facing right, with limbs hanging straight down, at about 4x game size (Rafi is about 300 pixels tall in the art and about 76 game pixels tall on screen). The two forearms and the fist were turned upright when they were cut out, since the sheet has them lying sideways.
 
-1. Draw Rafi **facing right**, with each part on a transparent background, exported as PNG.
-2. Draw at **4x** game size: Rafi is about 75 game pixels tall, so about 300 pixels tall in the art. The `Visual` node scales everything by 0.25, which keeps the parts sharp on phone screens.
-3. Save each part over the placeholder with the **same file name** in `assets/characters/rafi/parts/`. Godot re-imports it when you switch back to the editor, and the rig picks it up with no other changes.
-4. Open `scenes/characters/rafi.tscn` and line each part up with its joint. Select the part's Sprite2D (for example `ThighFrontPart`) and change **Offset** in the Inspector until the joint in the drawing sits on the bone's origin. Rotating the bone in the editor is a quick way to check the pivot.
-5. If Rafi's proportions differ from the placeholder, move the bones to the real joints. Then select `Skeleton2D` and use **Skeleton2D > Overwrite Rest Pose** in the toolbar above the 2D view. If you move `Hip`, also update the `Hip:position` keys in the RESET, idle and walk animations, since they set the hip height.
+### Swapping in new art
+
+1. Export the new part as a PNG with a transparent background, facing right, at the same size as the file it replaces.
+2. Save it over the old file with the **same name** in `assets/characters/rafi/parts/`. Godot re-imports it when you switch back to the editor, and the rig picks it up with no other changes.
+3. If the joint sits somewhere else in the new drawing, open `scenes/characters/rafi.tscn`, select the part's Sprite2D (for example `ThighFrontPart`) and change **Offset** in the Inspector until the joint sits on the bone's origin. Rotating the bone in the editor is a quick way to check.
+4. If the proportions change, move the bones to the new joints, then select `Skeleton2D` and use **Skeleton2D > Overwrite Rest Pose** in the toolbar above the 2D view. The `Hip:position` keys in the RESET, idle and walk animations set how high the hip sits so the boots touch the ground; adjust them if the legs get longer or shorter.
 
 If you'd rather keep different file names, drag the new image onto the Sprite2D's **Texture** slot in the Inspector instead of overwriting the file.
 
