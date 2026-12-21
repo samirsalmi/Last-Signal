@@ -1,12 +1,19 @@
 class_name Crawler
 extends CharacterBody2D
-## The Crawler: a walking gun turret, a little taller than Rafi. It walks toward Rafi, stops at
-## shooting distance and fires on a steady beat. When Rafi is in the air above
+## The Crawler: a walking gun turret, a little taller than Rafi. It walks toward
+## Rafi, stops at shooting distance and fires on a steady beat. When Rafi is in the air above
 ## and in front of it, it tilts its gun up and fires diagonally instead.
+##
+## Besides walking up, a Crawler can arrive by climbing out of a hole in the
+## ground, walking down a wall or crawling along a ceiling and dropping. Those
+## reuse the walk frames, turned to stand on the wall or ceiling.
 ##
 ## The art faces left; facing right is a horizontal flip. Every frame shares a
 ## 170x94 canvas with the feet at the node's origin. Its gun fires at the height
 ## of Rafi's torso. Crawlers are slower shots than Rafi; they win by numbers.
+
+## How it is moving: on its feet, or arriving by one of the special routes.
+enum Mode { NORMAL, EMERGE, WALL, CEILING }
 
 const BULLET_SCENE := preload("res://scenes/combat/bullet.tscn")
 
@@ -30,10 +37,16 @@ const SHOT_MASK := 1 | 2
 @export var fire_frame: int = 1
 ## Rafi counts as "above" when his feet are at least this much higher.
 @export var above_margin: float = 40.0
+## It only stops to shoot when Rafi is about level with it. Higher or lower
+## (on a roof, say), it keeps walking toward him and drops off edges.
+@export var level_margin: float = 60.0
+## Speed on walls, ceilings and when climbing out of a hole.
+@export var climb_speed: float = 60.0
 
 ## -1 left, 1 right.
 var facing: int = -1
 var health: int = 6
+var mode: Mode = Mode.NORMAL
 
 ## A one-shot animation that has the stage until it finishes ("" when none).
 var _action: StringName = &""
@@ -42,6 +55,15 @@ var _dead: bool = false
 var _chasing: bool = true
 ## It only starts walking again when Rafi gets this far, so it doesn't jitter at the edge.
 var _chase_range: float = 150.0
+
+## Where the special route ends: the ground line for EMERGE, the bottom of the
+## wall for WALL.
+var _route_end_y: float = 0.0
+## Which side the wall is on (1 = to the right of the Crawler).
+var _wall_side: int = 1
+## The stretch of ceiling it may crawl along.
+var _ceiling_min_x: float = -INF
+var _ceiling_max_x: float = INF
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var body_shape: CollisionShape2D = $CollisionShape2D
@@ -57,7 +79,91 @@ func _ready() -> void:
 	_face(facing)
 
 
+## Starts below ground_y, hidden behind the street, and climbs up out of the hole.
+func emerge_from(ground_y: float, depth: float = 90.0) -> void:
+	mode = Mode.EMERGE
+	_route_end_y = ground_y
+	position.y = ground_y + depth
+	z_index = -1
+	body_shape.set_deferred("disabled", true)
+	_play(&"walk")
+
+
+## Walks head first down a wall whose face is at wall_x, until bottom_y.
+## side is 1 when the wall is to the right of the Crawler, -1 when to the left.
+func climb_down_wall(wall_x: float, side: int, bottom_y: float) -> void:
+	mode = Mode.WALL
+	_wall_side = side
+	_route_end_y = bottom_y
+	position.x = wall_x
+	# Feet against the wall, head pointing down.
+	rotation = -PI / 2.0 * side
+	sprite.flip_h = side < 0
+	_play(&"walk")
+
+
+## Hangs upside down under a ceiling at ceiling_y, crawls toward Rafi and drops
+## when it is over him or reaches the end of the ceiling.
+func crawl_ceiling(ceiling_y: float, min_x: float, max_x: float) -> void:
+	mode = Mode.CEILING
+	position.y = ceiling_y
+	_ceiling_min_x = min_x
+	_ceiling_max_x = max_x
+	rotation = PI
+	_play(&"walk")
+
+
+func _move_on_route(delta: float) -> void:
+	match mode:
+		Mode.EMERGE:
+			position.y -= climb_speed * delta
+			if position.y <= _route_end_y:
+				position.y = _route_end_y
+				z_index = 0
+				body_shape.set_deferred("disabled", false)
+				velocity = Vector2(0.0, -160.0)
+				mode = Mode.NORMAL
+		Mode.WALL:
+			position.y += climb_speed * delta
+			if position.y >= _route_end_y:
+				_leave_route()
+		Mode.CEILING:
+			var target := _target()
+			var dir := -1.0
+			if target != null:
+				var dx := target.global_position.x - global_position.x
+				if absf(dx) < 24.0:
+					_leave_route()
+					return
+				dir = signf(dx)
+			# Upside down, the art faces right unless flipped.
+			sprite.flip_h = dir < 0.0
+			position.x += dir * climb_speed * delta
+			if position.x <= _ceiling_min_x or position.x >= _ceiling_max_x:
+				_leave_route()
+
+
+## Back on its feet, falling from wherever the route ended.
+func _leave_route() -> void:
+	if mode == Mode.WALL:
+		# Step off the wall so the body clears it.
+		position.x -= _wall_side * 40.0
+	elif mode == Mode.CEILING:
+		# The body hung below the ceiling; stand it up in the same space.
+		position.y += 78.0
+	rotation = 0.0
+	z_index = 0
+	body_shape.set_deferred("disabled", false)
+	velocity = Vector2.ZERO
+	mode = Mode.NORMAL
+	_face(facing)
+
+
 func _physics_process(delta: float) -> void:
+	if mode != Mode.NORMAL:
+		if not _dead:
+			_move_on_route(delta)
+		return
 	if not is_on_floor():
 		velocity.y += gravity * delta
 	velocity.x = 0.0
@@ -69,7 +175,8 @@ func _physics_process(delta: float) -> void:
 			_face(1 if dx > 0.0 else -1)
 
 		var distance := absf(dx)
-		if distance > _chase_range:
+		var level := absf(target.global_position.y - global_position.y) < level_margin
+		if distance > _chase_range or not level:
 			_chasing = true
 		elif distance <= shoot_range:
 			_chasing = false
@@ -101,7 +208,8 @@ func _target_above(target: Node2D) -> bool:
 func _update_animation() -> void:
 	if _action != &"" or _dead:
 		return
-	_play(&"walk" if not is_zero_approx(velocity.x) else &"idle")
+	var moving := not is_zero_approx(velocity.x) or not is_on_floor()
+	_play(&"walk" if moving else &"idle")
 
 
 func _face(dir: int) -> void:
@@ -144,6 +252,8 @@ func take_hit(_from: Node = null, damage: int = 1) -> void:
 
 func _die() -> void:
 	_dead = true
+	if mode != Mode.NORMAL:
+		_leave_route()
 	_action = &"death"
 	remove_from_group("enemies")
 	body_shape.set_deferred("disabled", true)

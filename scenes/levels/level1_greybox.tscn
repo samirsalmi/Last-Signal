@@ -1,0 +1,268 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/levels/level1.gd" id="1_level"]
+[ext_resource type="PackedScene" path="res://scenes/characters/rafi.tscn" id="2_rafi"]
+[ext_resource type="PackedScene" path="res://scenes/ui/touch_controls.tscn" id="3_touch"]
+[ext_resource type="Script" path="res://scripts/levels/grey_block.gd" id="4_block"]
+[ext_resource type="Script" path="res://scripts/levels/greybox_decor.gd" id="5_decor"]
+[ext_resource type="Script" path="res://scripts/levels/background_layer.gd" id="6_bg"]
+[ext_resource type="Script" path="res://scripts/levels/wave_trigger.gd" id="7_wave"]
+[ext_resource type="Script" path="res://scripts/levels/spawn_point.gd" id="8_spawn"]
+[ext_resource type="Script" path="res://scripts/levels/level_exit.gd" id="9_exit"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_exit"]
+size = Vector2(40, 600)
+
+[node name="Level1Greybox" type="Node2D"]
+script = ExtResource("1_level")
+
+[node name="Sky" type="CanvasLayer" parent="."]
+layer = -10
+
+[node name="Color" type="ColorRect" parent="Sky"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.35, 0.39, 0.47, 1)
+
+[node name="BackgroundLayer" type="Node2D" parent="." groups=["background_layer"]]
+z_index = -5
+script = ExtResource("6_bg")
+factor = 0.6
+origin_x = 320
+buildings = Array[Rect2]([Rect2(300, 90, 200, 210), Rect2(840, 30, 240, 270), Rect2(1480, 60, 220, 240), Rect2(1960, 70, 260, 230)])
+
+[node name="Blocks" type="Node2D" parent="."]
+
+[node name="Ground" type="StaticBody2D" parent="Blocks"]
+position = Vector2(-200, 300)
+script = ExtResource("4_block")
+size = Vector2(3100, 120)
+color = Color(0.36, 0.29, 0.22, 1)
+
+[node name="StartWall" type="StaticBody2D" parent="Blocks"]
+position = Vector2(-40, 0)
+script = ExtResource("4_block")
+size = Vector2(40, 300)
+color = Color(0.3, 0.3, 0.34, 1)
+
+[node name="Building" type="StaticBody2D" parent="Blocks"]
+position = Vector2(1600, 128)
+script = ExtResource("4_block")
+size = Vector2(300, 72)
+color = Color(0.38, 0.4, 0.48, 1)
+
+[node name="EndWall" type="StaticBody2D" parent="Blocks"]
+position = Vector2(2560, 40)
+script = ExtResource("4_block")
+size = Vector2(60, 260)
+color = Color(0.3, 0.3, 0.34, 1)
+
+[node name="Decor" type="Node2D" parent="."]
+z_index = -1
+
+[node name="StartSign" type="Node2D" parent="Decor"]
+position = Vector2(60, 300)
+script = ExtResource("5_decor")
+kind = 1
+text = "START"
+width = 60
+
+[node name="SewerHole" type="Node2D" parent="Decor"]
+position = Vector2(1000, 300)
+script = ExtResource("5_decor")
+kind = 0
+z_index = 2
+width = 56
+
+[node name="PillarLeft" type="Node2D" parent="Decor"]
+position = Vector2(1612, 300)
+script = ExtResource("5_decor")
+kind = 2
+width = 10
+height = 100
+
+[node name="PillarRight" type="Node2D" parent="Decor"]
+position = Vector2(1888, 300)
+script = ExtResource("5_decor")
+kind = 2
+width = 10
+height = 100
+
+[node name="ExitSign" type="Node2D" parent="Decor"]
+position = Vector2(2490, 300)
+script = ExtResource("5_decor")
+kind = 1
+text = "EXIT"
+width = 50
+
+[node name="Rafi" parent="." instance=ExtResource("2_rafi")]
+position = Vector2(80, 300)
+
+[node name="Camera2D" type="Camera2D" parent="Rafi"]
+position = Vector2(0, -90)
+limit_left = -40
+limit_top = -200
+limit_right = 2620
+limit_bottom = 420
+position_smoothing_enabled = true
+position_smoothing_speed = 7.0
+
+[node name="Waves" type="Node2D" parent="."]
+
+[node name="Wave1_Ahead" type="Area2D" parent="Waves"]
+script = ExtResource("7_wave")
+zone_x = 150
+
+[node name="Street" type="Marker2D" parent="Waves/Wave1_Ahead"]
+position = Vector2(760, 300)
+script = ExtResource("8_spawn")
+kind = 0
+count = 2
+delay = 0
+interval = 0.9
+
+[node name="Wave2_SewerAndBehind" type="Area2D" parent="Waves"]
+script = ExtResource("7_wave")
+zone_x = 650
+
+[node name="Sewer" type="Marker2D" parent="Waves/Wave2_SewerAndBehind"]
+position = Vector2(1000, 300)
+script = ExtResource("8_spawn")
+kind = 2
+count = 2
+delay = 0.3
+interval = 1.6
+
+[node name="Behind" type="Marker2D" parent="Waves/Wave2_SewerAndBehind"]
+position = Vector2(260, 300)
+script = ExtResource("8_spawn")
+kind = 0
+count = 1
+delay = 1.2
+interval = 1.2
+
+[node name="Wave3_FarWallAndSky" type="Area2D" parent="Waves"]
+script = ExtResource("7_wave")
+zone_x = 1050
+
+[node name="FarWallA" type="Marker2D" parent="Waves/Wave3_FarWallAndSky"]
+position = Vector2(1180, 110)
+script = ExtResource("8_spawn")
+kind = 5
+count = 1
+delay = 0
+interval = 1.2
+
+[node name="FarWallB" type="Marker2D" parent="Waves/Wave3_FarWallAndSky"]
+position = Vector2(1290, 90)
+script = ExtResource("8_spawn")
+kind = 5
+count = 1
+delay = 0.8
+interval = 1.2
+
+[node name="Sky" type="Marker2D" parent="Waves/Wave3_FarWallAndSky"]
+position = Vector2(1300, 20)
+script = ExtResource("8_spawn")
+kind = 1
+count = 1
+delay = 2.2
+interval = 1.2
+
+[node name="Wave4_Building" type="Area2D" parent="Waves"]
+script = ExtResource("7_wave")
+zone_x = 1380
+
+[node name="Roof" type="Marker2D" parent="Waves/Wave4_Building"]
+position = Vector2(1860, 128)
+script = ExtResource("8_spawn")
+kind = 0
+count = 2
+delay = 0.5
+interval = 1.4
+
+[node name="Facade" type="Marker2D" parent="Waves/Wave4_Building"]
+position = Vector2(1600, 100)
+script = ExtResource("8_spawn")
+kind = 3
+count = 1
+delay = 0.2
+interval = 1.2
+wall_side = 1
+end_y = 190
+
+[node name="Ceiling" type="Marker2D" parent="Waves/Wave4_Building"]
+position = Vector2(1880, 200)
+script = ExtResource("8_spawn")
+kind = 4
+count = 1
+delay = 1
+interval = 1.2
+ceiling_min_x = 1610
+ceiling_max_x = 1890
+
+[node name="Wave5_EndWall" type="Area2D" parent="Waves"]
+script = ExtResource("7_wave")
+zone_x = 2270
+
+[node name="EndWall" type="Marker2D" parent="Waves/Wave5_EndWall"]
+position = Vector2(2560, 60)
+script = ExtResource("8_spawn")
+kind = 3
+count = 2
+delay = 0
+interval = 1.4
+wall_side = 1
+end_y = 240
+
+[node name="Behind" type="Marker2D" parent="Waves/Wave5_EndWall"]
+position = Vector2(1880, 300)
+script = ExtResource("8_spawn")
+kind = 0
+count = 1
+delay = 1.5
+interval = 1.2
+
+[node name="FarWall" type="Marker2D" parent="Waves/Wave5_EndWall"]
+position = Vector2(2330, 100)
+script = ExtResource("8_spawn")
+kind = 5
+count = 1
+delay = 0.5
+interval = 1.2
+
+[node name="Exit" type="Area2D" parent="."]
+position = Vector2(2470, 0)
+script = ExtResource("9_exit")
+label_path = NodePath("../Hud/Message")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Exit"]
+position = Vector2(20, 300)
+shape = SubResource("RectangleShape2D_exit")
+
+[node name="TouchControls" parent="." instance=ExtResource("3_touch")]
+
+[node name="Hud" type="CanvasLayer" parent="."]
+
+[node name="Hint" type="Label" parent="Hud"]
+offset_left = 12.0
+offset_top = 8.0
+offset_right = 628.0
+offset_bottom = 31.0
+theme_override_colors/font_color = Color(1, 1, 1, 0.7)
+theme_override_font_sizes/font_size = 12
+text = "Greybox level 1. Run: A/D or arrows. Jump: Space. Fire: hold J. Reach the exit on the far right."
+
+[node name="Message" type="Label" parent="Hud"]
+visible = false
+offset_left = 170.0
+offset_top = 150.0
+offset_right = 470.0
+offset_bottom = 180.0
+theme_override_font_sizes/font_size = 18
+text = "End of the greybox level"
+horizontal_alignment = 1

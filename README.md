@@ -34,14 +34,24 @@ assets/characters/crawler/sprites/   Crawler frames and crawler_frames.tres
 assets/characters/crawler/source/    The Crawler's sheet and concept (ignored by Godot)
 scenes/combat/bullet.tscn         A shot, used by Rafi and enemies
 scenes/enemies/crawler.tscn       The Crawler enemy
+scenes/enemies/background_crawler.tscn   A far-away Crawler that leaps into the street
 scenes/characters/rafi.tscn       Rafi: body, collision, AnimatedSprite2D
 scenes/characters/rafi_cutout_rig.tscn   The old cutout rig (kept, unused)
-scenes/levels/test_level.tscn     Flat ground, camera, touch controls (main scene)
+scenes/levels/level1_greybox.tscn Level 1 as plain blocks, with waves from every side (main scene)
+scenes/levels/test_level.tscn     Flat ground with endless Crawler waves
 scenes/ui/touch_controls.tscn     Left-thumb run stick
 scripts/characters/rafi.gd        Running, jumping, firing and picking the animation
 scripts/combat/bullet.gd          Flies straight and hits the first thing it touches
 scripts/enemies/crawler.gd        Crawler: walk up, stop, shoot, get hit, die
-scripts/levels/crawler_waves.gd   Sends Crawlers in small groups, one group after another
+scripts/levels/crawler_waves.gd   Test level: sends Crawlers in small groups, one group after another
+scripts/levels/level1.gd          Level 1 greybox root
+scripts/levels/grey_block.gd      A solid block (ground, building, wall) sized in the inspector
+scripts/levels/greybox_decor.gd   Signs, the sewer hole, pillars (no collision)
+scripts/levels/background_layer.gd   Far buildings that scroll slower than the street
+scripts/levels/wave_trigger.gd    Starts a wave when Rafi first walks into its zone
+scripts/levels/spawn_point.gd     Where and how a wave's Crawlers arrive
+scripts/levels/level_exit.gd      The end of the level
+scripts/enemies/background_crawler.gd   Climbs a far wall, then leaps into the street
 scripts/levels/test_level.gd      Draws the test ground
 scripts/ui/touch_move_stick.gd    Touch stick that presses move_left / move_right
 ```
@@ -89,6 +99,27 @@ The first enemy, a walking gun turret a little taller than Rafi (78 px to his 64
 Like Rafi's, these play at 1.25x. `crawler.gd` walks toward Rafi (the node in the `player` group) and stops about 160 to 200 px away. From there it fires every 1.6 to 2.1 s, much slower than Rafi: straight ahead at his torso, which he can jump over, or diagonally up when he is in the air above and in front of it. It has 6 health: a bullet takes 1, the wrench takes 3. When it dies it leaves the `enemies` group, plays the death frames, keeps the wreck for 1 s and fades out. Its collision box is its real body, and Rafi's shots hit it there.
 
 `crawler_waves.gd` (the `CrawlerWaves` node in the test level) sends groups of 2, 3, 2 and 4 Crawlers, then starts over. Each group walks in from just off screen, usually ahead of Rafi and every third one from behind. The next group comes 1.2 s after the last Crawler of the previous group is gone. Each Crawler further back in a group stops a bit further away, so a group lines up.
+
+## Level 1 greybox
+
+`level1_greybox.tscn` is the first level as plain coloured blocks, to test the layout and the waves before any art. It is about four screens long: a street with a sewer hole, a building whose upper floors stand over the street on two pillars (Rafi walks underneath), and an end wall with the exit in front of it. Far buildings scroll at 60% speed behind it.
+
+Crawlers arrive from every side, in six ways (`SpawnPoint.kind`):
+
+| Kind | How it arrives |
+|---|---|
+| `WALK` | On its feet: ahead, from behind, or off the roof (it walks off the edge and drops) |
+| `FALL` | Drops in from above the screen |
+| `SEWER` | Climbs up out of the ground at the marker, hidden behind the street until it is out |
+| `WALL` | Walks head first down a wall (the walk frames turned 90 degrees), then steps off |
+| `CEILING` | Hangs under a ceiling (turned 180 degrees), crawls toward Rafi and drops when it is over him |
+| `BACKGROUND` | Small and dark on a far building, climbs down, then leaps into the street and becomes a normal Crawler. It can't be hit before it lands |
+
+Waves are set off by how far Rafi has got. Each `WaveTrigger` under `Waves` has a zone (`zone_x`, `width`); the first time Rafi walks into it, every `SpawnPoint` under that trigger sends its Crawlers (`count`, `delay`, `interval`). Leave the triggers at the level's origin, so a spawn point's position is its place in the level, and drag the markers to move them. In the editor, trigger zones show as yellow strips and spawn points as labelled dots.
+
+The level has five waves: two Crawlers ahead; two from the sewer and one from behind; two from the far building and one from the sky; two off the roof, one down the building's front and one along its ceiling; and at the end, two down the end wall, one from behind and one from the far building.
+
+The blocks use `grey_block.gd`: the node's position is the block's top-left corner and `size` sets both the drawing and the collision. A Crawler only stops to shoot when Rafi is about level with it; higher up (on the roof) it keeps walking toward him and drops off the edge.
 
 ## The old cutout rig
 

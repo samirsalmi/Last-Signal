@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/background_crawler.gd" id="1_bg"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/crawler/sprites/crawler_frames.tres" id="2_frames"]
+
+[node name="BackgroundCrawler" type="Node2D"]
+script = ExtResource("1_bg")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+sprite_frames = ExtResource("2_frames")
+animation = &"walk"
+speed_scale = 1.25
+offset = Vector2(0, -44)
