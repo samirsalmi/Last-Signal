@@ -25,7 +25,7 @@ The right half of the screen is left free for the planned aim-and-shoot thumb.
 ## Project layout
 
 ```
-assets/characters/rafi/parts/   Rafi's 16 body-part images used by the rig
+assets/characters/rafi/parts/   Rafi's 15 body-part images used by the rig
 assets/characters/rafi/source/  The original parts sheets (ignored by Godot)
 scenes/characters/rafi.tscn     Rafi: body, rig, animations
 scenes/levels/test_level.tscn   Flat ground, camera, touch controls (main scene)
@@ -48,17 +48,15 @@ Rafi (CharacterBody2D)
 │        └─ Torso ─ TorsoPart
 │           ├─ UpperArmBack ─ ForearmBack ─ HandBack
 │           ├─ Head ─ HeadPart
-│           └─ UpperArmFront ─ ForearmFront ─ HandFront (+ HandSpare, hidden)
+│           └─ UpperArmFront ─ ForearmFront ─ HandFront
 └─ AnimationPlayer (RESET, idle, walk)
 ```
 
-Each body part is a Sprite2D sitting under its Bone2D, so it follows the bone when the bone rotates. The animations only key bone rotations (plus the hip's height), never the sprites, so swapping an image doesn't touch the animations. Draw order is set with each part's **Z Index**, following the full-body reference on the sheet: the fist arm hangs in front of the body, the gun arm's upper arm sits behind the overalls bib, and the far leg is behind the near leg.
+Each body part is a Sprite2D sitting under its Bone2D, so it follows the bone when the bone rotates. The animations only key bone rotations (plus the hip's height), never the sprites, so swapping an image doesn't touch the animations. Draw order is set with each part's **Z Index**, in the same order as the drawing.
 
 ### The part images
 
-`assets/characters/rafi/parts/` holds the 16 images the rig uses. They were cut out of `assets/characters/rafi/source/rafi_parts_sheet_v2.png` (the earlier sheet is kept next to it; Godot ignores that folder).
-
-The pieces on the sheet were not drawn at one common scale, so each piece was resized on its own to match the full-body reference figure in the sheet's top-right cell, and every joint was placed where it sits on that figure.
+`assets/characters/rafi/parts/` holds the 15 images the rig uses. They come from `assets/characters/rafi/source/rafi_exploded_v3.jpg`: one full-body drawing of Rafi cut into pieces and spread apart. Because every piece comes from the same drawing, they all share one scale; the rig only moves them back together so the joints meet. (The earlier parts sheets are kept in the same folder but no longer used. Godot ignores that folder.)
 
 | File | Part | Joint it turns around |
 |---|---|---|
@@ -68,15 +66,16 @@ The pieces on the sheet were not drawn at one common scale, so each piece was re
 | `upper_arm_front.png`, `upper_arm_back.png` | Upper arms (sleeves) | shoulder |
 | `forearm_front.png`, `forearm_back.png` | Forearms | elbow |
 | `hand_front.png` | Gloved hand holding the revolver | wrist |
-| `hand_back.png` | Gloved fist | wrist |
-| `hand_spare.png` | Open gloved hand, hidden until needed | wrist |
+| `hand_back.png` | Gloved hand | wrist |
 | `thigh_front.png`, `thigh_back.png` | Thighs | hip joint |
 | `shin_front.png`, `shin_back.png` | Shins | knee |
-| `boot_front.png`, `boot_back.png` | Boots with the pant cuff | ankle |
+| `boot_front.png`, `boot_back.png` | Boots | ankle |
 
-"Front" and "back" follow the rows of the parts sheet. The sheet has no separate back shin or back boot, so `shin_back.png` and `boot_back.png` are darker copies of the front ones. The back forearm and the fist are turned slightly in the scene (their Sprite2D **Rotation**) so the arm hangs like it does on the reference. The torso keeps the navy sleeve stub from the sheet; the fist arm's upper arm covers it.
+"Front" is the gun side (on the right of the drawing), "back" the other side. A few pieces were joined in the drawing and were cut apart: the head from the torso (at the collar, with a bit of neck left under it so a head turn shows no gap), the gun-side upper arm from the torso (with a plain navy patch behind it), the gun-side forearm from the glove, and the back thigh from the pelvis (the wrenches stay on the pelvis, and the thigh behind them is filled with plain tan).
 
-Rafi is about 323 pixels tall in the art and about 81 game pixels tall on screen.
+The body is drawn facing the camera with the head turned right, so the walk is kept small: each leg lifts in turn and the arms swing a little.
+
+Rafi is about 322 pixels tall in the art and about 80 game pixels tall on screen.
 
 ### Swapping in new art
 
