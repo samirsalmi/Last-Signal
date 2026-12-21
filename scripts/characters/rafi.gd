@@ -183,10 +183,10 @@ func _fire(on_floor: bool, moving: bool) -> void:
 		_start_action(&"melee")
 	elif on_floor and moving:
 		return
-	elif (on_floor and not moving) or String(shot).begins_with("air_"):
-		_start_action(shot)
 	else:
-		_shoot_now(shot)
+		# Every shot shows the gun firing. In the air there are only downward
+		# shooting frames, so ahead and upward shots borrow the standing ones.
+		_start_action(shot)
 
 
 func _pick_shot(on_floor: bool, moving: bool) -> StringName:
