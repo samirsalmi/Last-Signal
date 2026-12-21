@@ -29,7 +29,6 @@ offset = Vector2(0, -36)
 [node name="MeleeRange" type="Area2D" parent="."]
 collision_layer = 0
 collision_mask = 4
-monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="MeleeRange"]
 position = Vector2(19, -28)

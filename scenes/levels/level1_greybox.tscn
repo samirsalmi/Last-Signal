@@ -267,7 +267,7 @@ offset_right = 628.0
 offset_bottom = 31.0
 theme_override_colors/font_color = Color(1, 1, 1, 0.7)
 theme_override_font_sizes/font_size = 12
-text = "Greybox level 1. Run: A/D or arrows. Jump: Space. Fire: hold J. Reach the exit on the far right."
+text = "Greybox level 1. Keys: A/D run, Space jump, hold J fire. Phone: left thumb runs, buttons jump and fire."
 
 [node name="Message" type="Label" parent="Hud"]
 visible = false

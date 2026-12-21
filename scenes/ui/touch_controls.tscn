@@ -1,6 +1,7 @@
-[gd_scene format=3]
+[gd_scene load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/touch_move_stick.gd" id="1_stick"]
+[ext_resource type="Script" path="res://scripts/ui/touch_button.gd" id="2_button"]
 
 [node name="TouchControls" type="CanvasLayer"]
 layer = 10
@@ -14,3 +15,31 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_stick")
+
+[node name="FireButton" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_button")
+action = &"shoot"
+label = "FIRE"
+center = Vector2(578, 292)
+radius = 38.0
+
+[node name="JumpButton" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_button")
+action = &"jump"
+label = "JUMP"
+center = Vector2(492, 318)
+radius = 30.0

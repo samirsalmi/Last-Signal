@@ -62,11 +62,12 @@ Done:
 - [x] A greybox Level 1: a street with a sewer hole, a building with a roof, front wall and ceiling, an end wall and an exit
 - [x] Waves that start as Rafi moves forward, from every direction, including a far background layer
 - [x] A checkpoint barricade that Rafi breaks by shooting or with the wrench
+- [x] First touch controls (run stick, JUMP and FIRE buttons) and a web build to play on a phone
 
 Next:
 
 - [ ] Aiming in all directions (up and diagonals on the ground, down in the air)
-- [ ] Touch controls: stick, jump and fire buttons tuned for phones
+- [ ] Touch controls tuned for phones (button sizes and places, aiming)
 - [ ] Health, lives and game over
 - [ ] Weapon drops, pickups and scrap
 - [ ] The other four enemies: Bulwark, Spotter, Skitter and Mortar

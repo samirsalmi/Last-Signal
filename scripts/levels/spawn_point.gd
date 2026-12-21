@@ -45,6 +45,9 @@ func send(level: Node) -> void:
 		var wait := delay if i == 0 else interval
 		if wait > 0.0:
 			await get_tree().create_timer(wait).timeout
+		else:
+			# Never add bodies while physics is reporting a contact (the trigger).
+			await get_tree().process_frame
 		if not is_inside_tree():
 			return
 		_spawn_one(level, global_position + Vector2(i * spread, 0.0))

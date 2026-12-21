@@ -25,6 +25,9 @@ const SHOT_MASK := 1 | 4
 ## The frame of a shooting animation where the bullet leaves the gun (0-based).
 @export var fire_frame: int = 1
 @export var bullet_speed: float = 420.0
+## Seconds a shot flies: just past the edge of the screen, so nothing off
+## screen gets hit.
+@export var bullet_lifetime: float = 0.8
 ## Seconds between shots while fire is held.
 @export var fire_interval: float = 0.14
 ## After being hit, enemy shots pass through for this long.
@@ -154,6 +157,7 @@ func _shoot(muzzle: Vector2, dir: Vector2) -> void:
 	shot.shooter = self
 	shot.direction = dir
 	shot.speed = bullet_speed
+	shot.lifetime = bullet_lifetime
 	shot.collision_mask = SHOT_MASK
 	shot.position = global_position + muzzle
 	get_parent().add_child(shot)

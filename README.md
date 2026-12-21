@@ -9,14 +9,22 @@ The game's design and roadmap are in [docs/PLAN.md](docs/PLAN.md).
 ## Running it
 
 1. Open the folder in Godot 4.8 (Project Manager > Import > pick `project.godot`).
-2. Press **F5**. The test level opens with Rafi standing on the ground.
+2. Press **F5**. Level 1 (the greybox) opens with Rafi at the start.
 
 Controls:
 
-- **Desktop:** A/D or the left/right arrow keys to run, Space (or W) to jump, J (or X) to fire forward; hold it to keep firing. In the air it shoots diagonally down. Next to an enemy, fire swings the wrench instead. Crawlers come in small waves.
-- **Phone:** put your left thumb anywhere on the left half of the screen and slide it left or right to run. Jumping and firing have no touch buttons yet. On desktop, clicking and dragging on the left half does the same, because mouse clicks are treated as touches.
+- **Desktop:** A/D or the left/right arrow keys to run, Space (or W) to jump, J (or X) to fire forward; hold it to keep firing. In the air it shoots diagonally down. Next to an enemy (or a barricade), fire swings the wrench instead.
+- **Phone:** put your left thumb anywhere on the left half of the screen and slide it left or right to run. On the right are a JUMP button and a FIRE button (hold it to keep firing); both work together. On desktop, clicking does the same, because mouse clicks are treated as touches.
 
-The right half of the screen is left free for the planned aim-and-shoot thumb.
+### Web build
+
+`export_presets.cfg` has a Web preset (single-threaded, so it needs no special server headers). With the Godot 4.8 web export templates installed, export with:
+
+```
+godot --headless --export-release "Web" build/web/index.html
+```
+
+Serve the `build/web` folder from any web server and open `index.html`. `build/` is ignored by git.
 
 ## Screen setup
 
@@ -41,7 +49,7 @@ scenes/characters/rafi.tscn       Rafi: body, collision, AnimatedSprite2D
 scenes/characters/rafi_cutout_rig.tscn   The old cutout rig (kept, unused)
 scenes/levels/level1_greybox.tscn Level 1 as plain blocks, with waves from every side (main scene)
 scenes/levels/test_level.tscn     Flat ground with endless Crawler waves
-scenes/ui/touch_controls.tscn     Left-thumb run stick
+scenes/ui/touch_controls.tscn     Left-thumb run stick, JUMP and FIRE buttons
 scripts/characters/rafi.gd        Running, jumping, firing and picking the animation
 scripts/combat/bullet.gd          Flies straight and hits the first thing it touches
 scripts/enemies/crawler.gd        Crawler: walk up, stop, shoot, get hit, die
@@ -58,6 +66,7 @@ scripts/levels/debris_burst.gd    Chunks and dust when something breaks
 scripts/enemies/background_crawler.gd   Climbs a far wall, then leaps into the street
 scripts/levels/test_level.gd      Draws the test ground
 scripts/ui/touch_move_stick.gd    Touch stick that presses move_left / move_right
+scripts/ui/touch_button.gd        Round touch button that holds an input action
 ```
 
 ## Rafi's sprites

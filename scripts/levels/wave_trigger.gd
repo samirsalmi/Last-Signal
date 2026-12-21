@@ -26,7 +26,6 @@ var fired: bool = false
 func _ready() -> void:
 	collision_layer = 0
 	collision_mask = 2
-	monitorable = false
 	_rebuild()
 	if not Engine.is_editor_hint():
 		body_entered.connect(_on_body_entered)

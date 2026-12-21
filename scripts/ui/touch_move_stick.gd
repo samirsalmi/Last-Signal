@@ -4,7 +4,7 @@ extends Control
 ## Put a finger down anywhere on the left half and slide it left or right.
 ## The stick presses the move_left / move_right actions, so the character
 ## script reads touch and keyboard the same way. The right half is kept free
-## for the planned aim-and-shoot thumb.
+## for the jump and fire buttons.
 
 ## How far the knob can travel from where the finger first landed, in pixels.
 @export var radius: float = 40.0
