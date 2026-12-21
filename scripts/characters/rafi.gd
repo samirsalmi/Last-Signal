@@ -73,10 +73,17 @@ func _physics_process(delta: float) -> void:
 		velocity.y += gravity * delta
 
 	var direction := Input.get_axis("move_left", "move_right")
-	if not is_zero_approx(direction):
-		facing = 1 if direction > 0.0 else -1
-		sprite.flip_h = facing < 0
-		melee_range.scale.x = facing
+	# The right stick (aim_stick) turns Rafi the way it aims, even against the
+	# way he runs; otherwise he faces where he runs.
+	var aim_side := Input.get_axis("aim_left", "aim_right")
+	if Input.is_action_pressed("aim_stick") and not is_zero_approx(aim_side):
+		_set_facing(1 if aim_side > 0.0 else -1)
+	elif not is_zero_approx(direction):
+		_set_facing(1 if direction > 0.0 else -1)
+
+	# Running cuts a standing shot short, so he can run and gun.
+	if on_floor and not is_zero_approx(direction) and _action in SHOTS:
+		_action = &""
 
 	# A jump can cut a ground shot short, so holding fire never pins Rafi down.
 	var can_jump := _action == &"" or (_action in SHOTS and on_floor)
@@ -85,9 +92,9 @@ func _physics_process(delta: float) -> void:
 		_action = &""
 		_play(&"jump_rise", true)
 
-	# Holding fire keeps shooting.
+	# Holding fire (or the right stick) keeps shooting.
 	if Input.is_action_pressed("shoot") and _fire_cooldown <= 0.0:
-		_fire(on_floor)
+		_fire(on_floor, not is_zero_approx(direction))
 
 	# Plant the feet while firing, swinging or reeling on the ground (no separate upper body yet).
 	var busy_on_ground := on_floor and _action in PLANTED
@@ -128,25 +135,47 @@ func _update_animation(on_floor: bool, direction: float) -> void:
 ## otherwise a shot aimed with up/down (the left thumb stick on a phone).
 ## Melee never has its own button.
 ##
-## On the ground: up shoots straight up, up while running shoots diagonally
-## up, anything else shoots ahead. In the air: up works the same, down shoots
-## straight down, and otherwise the shot goes diagonally down.
-func _fire(on_floor: bool) -> void:
+## With the right stick the shot goes the way it points: ahead, diagonally up,
+## up, and in the air diagonally down or down. With keys, up aims up (diagonally
+## while running) and down aims down in the air; otherwise the shot goes ahead
+## on the ground and diagonally down in the air.
+##
+## Standing still, Rafi plays the matching shooting frames. Running, he keeps
+## running and the shot simply leaves the gun (there are no run-and-shoot
+## frames yet).
+func _fire(on_floor: bool, moving: bool) -> void:
 	if _action == &"melee" or _action == &"hit":
 		return
 	_fire_cooldown = fire_interval
-	var aim := Input.get_axis("aim_up", "aim_down")
-	var running := not is_zero_approx(Input.get_axis("move_left", "move_right"))
-	if aim < -0.5:
-		_start_action(&"shoot_diag_up" if running else &"shoot_up")
-	elif on_floor and not _enemies_in_reach().is_empty():
+	var shot := _pick_shot(on_floor, moving)
+	if shot == &"melee":
 		_start_action(&"melee")
-	elif on_floor:
-		_start_action(&"shoot_forward")
-	elif aim > 0.5 and not running:
-		_start_action(&"air_shoot_down")
+	elif (on_floor and not moving) or String(shot).begins_with("air_"):
+		_start_action(shot)
 	else:
-		_start_action(&"air_shoot_diag_down")
+		_shoot_now(shot)
+
+
+func _pick_shot(on_floor: bool, moving: bool) -> StringName:
+	var aim := Input.get_axis("aim_up", "aim_down")
+	var stick := Input.is_action_pressed("aim_stick")
+	var aim_side := not is_zero_approx(Input.get_axis("aim_left", "aim_right"))
+	# A diagonal: the stick points to the side, or (keys) Rafi runs while aiming.
+	var diagonal := aim_side if stick else moving
+	if aim < -0.5:
+		return &"shoot_diag_up" if diagonal else &"shoot_up"
+	if on_floor:
+		return &"melee" if not _enemies_in_reach().is_empty() else &"shoot_forward"
+	if aim > 0.5:
+		return &"air_shoot_diag_down" if diagonal else &"air_shoot_down"
+	# Straight ahead in the air when the stick says so; keys default to diagonal down.
+	return &"shoot_forward" if stick and aim_side else &"air_shoot_diag_down"
+
+
+func _set_facing(side: int) -> void:
+	facing = side
+	sprite.flip_h = facing < 0
+	melee_range.scale.x = facing
 
 
 func _enemies_in_reach() -> Array[Node2D]:
@@ -167,9 +196,14 @@ func _on_frame_changed() -> void:
 			if enemy.has_method("take_hit"):
 				enemy.take_hit(self, melee_damage)
 	elif sprite.frame == fire_frame and sprite.animation in SHOTS:
-		var shot: Array = SHOTS[sprite.animation]
-		var side := Vector2(facing, 1.0)
-		_shoot(shot[0] * side, (shot[1] * side).normalized())
+		_shoot_now(sprite.animation)
+
+
+## Sends one shot of the given kind from the gun, the way Rafi faces.
+func _shoot_now(kind: StringName) -> void:
+	var shot: Array = SHOTS[kind]
+	var side := Vector2(facing, 1.0)
+	_shoot(shot[0] * side, (shot[1] * side).normalized())
 
 
 func _shoot(muzzle: Vector2, dir: Vector2) -> void:

@@ -14,7 +14,7 @@ The game's design and roadmap are in [docs/PLAN.md](docs/PLAN.md).
 Controls:
 
 - **Desktop:** A/D or the left/right arrow keys to run, Space (or K) to jump, J (or X) to fire; hold it to keep firing. Hold W or the up arrow to aim up (diagonally while running), and S or the down arrow in the air to shoot straight down; otherwise shots go ahead on the ground and diagonally down in the air. Next to an enemy (or a barricade), fire swings the wrench instead.
-- **Phone:** put your left thumb anywhere on the left half of the screen and slide it to run; push it up to aim up, up and to the side to aim diagonally, and down in the air to shoot down. On the right are a JUMP button and a FIRE button (hold it to keep firing), placed from the bottom-right corner so they stay under the thumb on wide phones. On desktop, clicking does the same, because mouse clicks are treated as touches.
+- **Phone (twin sticks):** the left stick (anywhere on the left half) only moves: slide it to run, flick it up to jump. The right stick (anywhere on the right half) aims and fires: Rafi fires full auto while your thumb is down, in the direction it points, snapped to 8 ways (ahead, diagonal up, up, and in the air diagonal down and down; pointing back turns him around, so he can run one way and shoot the other). A JUMP button sits in the bottom-right corner too. Running while shooting keeps the run frames, since there are no run-and-shoot frames yet. On desktop, clicking does the same, because mouse clicks are treated as touches.
 
 ### Web build
 
@@ -49,7 +49,7 @@ scenes/characters/rafi.tscn       Rafi: body, collision, AnimatedSprite2D
 scenes/characters/rafi_cutout_rig.tscn   The old cutout rig (kept, unused)
 scenes/levels/level1_greybox.tscn Level 1 as plain blocks, with waves from every side (main scene)
 scenes/levels/test_level.tscn     Flat ground with endless Crawler waves
-scenes/ui/touch_controls.tscn     Left-thumb run stick, JUMP and FIRE buttons
+scenes/ui/touch_controls.tscn     Twin sticks (move, aim and fire) and a JUMP button
 scripts/characters/rafi.gd        Running, jumping, firing and picking the animation
 scripts/combat/bullet.gd          Flies straight and hits the first thing it touches
 scripts/enemies/crawler.gd        Crawler: walk up, stop, shoot, get hit, die
@@ -65,7 +65,8 @@ scripts/levels/barricade.gd       A checkpoint barricade Rafi has to shoot down
 scripts/levels/debris_burst.gd    Chunks and dust when something breaks
 scripts/enemies/background_crawler.gd   Climbs a far wall, then leaps into the street
 scripts/levels/test_level.gd      Draws the test ground
-scripts/ui/touch_move_stick.gd    Touch stick that presses move_left / move_right
+scripts/ui/touch_move_stick.gd    Left stick: move_left / move_right, flick up to jump
+scripts/ui/touch_aim_stick.gd     Right stick: aims in 8 directions and fires while held
 scripts/ui/touch_button.gd        Round touch button that holds an input action
 ```
 

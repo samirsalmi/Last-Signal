@@ -1,18 +1,17 @@
 extends Control
-## Floating thumb stick for walking and aiming, on the left half of the screen.
+## Floating thumb stick for moving, on the left half of the screen.
 ##
 ## Put a finger down anywhere on the left half and slide it left or right to
-## run; push it up or down to aim while firing (up, diagonally up, and down in
-## the air). The stick presses the move_left / move_right and aim_up / aim_down
-## actions, so the character script reads touch and keyboard the same way. The
-## right half is kept free for the jump and fire buttons.
+## run; flick it up to jump. It only moves: aiming and firing are the right
+## stick's. It presses move_left / move_right and jump, so the character script
+## reads touch and keyboard the same way.
 
 ## How far the knob can travel from where the finger first landed, in pixels.
 @export var radius: float = 40.0
 ## Fraction of the radius the finger has to move before Rafi starts walking.
 @export_range(0.0, 0.9) var dead_zone: float = 0.2
-## Fraction of the radius the finger has to move up or down to aim.
-@export_range(0.0, 0.9) var aim_zone: float = 0.45
+## Fraction of the radius the finger has to move up to jump.
+@export_range(0.0, 0.95) var jump_zone: float = 0.6
 ## Where a faint resting stick is drawn as a hint while nobody touches it.
 @export var hint_position: Vector2 = Vector2(80, 290)
 
@@ -60,16 +59,11 @@ func _is_left_half(screen_position: Vector2) -> bool:
 
 
 func _apply_axis() -> void:
-	var vertical := (_knob.y - _origin.y) / radius
-	if vertical < -aim_zone:
-		Input.action_release("aim_down")
-		Input.action_press("aim_up")
-	elif vertical > aim_zone:
-		Input.action_release("aim_up")
-		Input.action_press("aim_down")
+	# Up past the jump zone holds jump; Rafi jumps the moment it is pressed.
+	if (_knob.y - _origin.y) / radius < -jump_zone:
+		Input.action_press("jump")
 	else:
-		Input.action_release("aim_up")
-		Input.action_release("aim_down")
+		Input.action_release("jump")
 	var axis := (_knob.x - _origin.x) / radius
 	if absf(axis) < dead_zone:
 		Input.action_release("move_left")
@@ -87,8 +81,7 @@ func _release_actions() -> void:
 	_knob = _origin
 	Input.action_release("move_left")
 	Input.action_release("move_right")
-	Input.action_release("aim_up")
-	Input.action_release("aim_down")
+	Input.action_release("jump")
 	queue_redraw()
 
 
