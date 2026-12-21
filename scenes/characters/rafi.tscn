@@ -11,7 +11,7 @@ size = Vector2(26, 48)
 
 [node name="Rafi" type="CharacterBody2D" groups=["player"]]
 collision_layer = 2
-collision_mask = 17
+collision_mask = 1
 script = ExtResource("1_rafi")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]

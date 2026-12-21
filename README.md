@@ -51,6 +51,8 @@ scripts/levels/background_layer.gd   Far buildings that scroll slower than the s
 scripts/levels/wave_trigger.gd    Starts a wave when Rafi first walks into its zone
 scripts/levels/spawn_point.gd     Where and how a wave's Crawlers arrive
 scripts/levels/level_exit.gd      The end of the level
+scripts/levels/barricade.gd       A checkpoint barricade Rafi has to shoot down
+scripts/levels/debris_burst.gd    Chunks and dust when something breaks
 scripts/enemies/background_crawler.gd   Climbs a far wall, then leaps into the street
 scripts/levels/test_level.gd      Draws the test ground
 scripts/ui/touch_move_stick.gd    Touch stick that presses move_left / move_right
@@ -115,7 +117,9 @@ Crawlers arrive from every side, in six ways (`SpawnPoint.kind`):
 | `CEILING` | Hangs under a ceiling, crawls toward Rafi shooting at him, and drops when it is over him |
 | `BACKGROUND` | Small and dark on a far building, climbs down, then leaps into the street and becomes a normal Crawler. It can't be hit before it lands |
 
-Waves are set off by how far Rafi has got. Each `WaveTrigger` under `Waves` has a zone (`zone_x`, `width`); the first time Rafi walks into it, every `SpawnPoint` under that trigger sends its Crawlers (`count`, `delay`, `interval`, and `spread` to set each one further along than the last). The screen then locks: the camera stops scrolling and two invisible walls (physics layer 5, `player_bounds`, which only Rafi collides with) keep him on screen until every Crawler of that wave is dead. Then "GO >>" flashes and the level scrolls again. Turn `lock_screen` off on a trigger to skip the lock. Leave the triggers at the level's origin, so a spawn point's position is its place in the level, and drag the markers to move them. In the editor, trigger zones show as yellow strips and spawn points as labelled dots.
+Waves are set off by how far Rafi has got. Each `WaveTrigger` under `Waves` has a zone (`zone_x`, `width`); the first time Rafi walks into it, every `SpawnPoint` under that trigger sends its Crawlers (`count`, `delay`, `interval`, and `spread` to set each one further along than the last). The screen keeps scrolling: if Rafi runs on, the Crawlers he left behind chase him. Leave the triggers at the level's origin, so a spawn point's position is its place in the level, and drag the markers to move them. In the editor, trigger zones show as yellow strips and spawn points as labelled dots.
+
+Rafi is only held back at special places, like a checkpoint or, later, a boss, and then by something in the level rather than on screen: a `Barricade` (under `Barricades`) blocks the street until he breaks it. Sandbags and scrap plates stand in for the art. His bullets (1 each) and wrench (3) wear it down; Crawler shots don't. It flashes and shakes when hit, cracks and loses its top rows as it weakens, and bursts into chunks and dust when it breaks. A bomb can use the same `take_hit` later. The greybox level has one, 20 hits strong, at x 2160, before the last wave at the end wall.
 
 The level has five waves: two Crawlers ahead; two from the sewer and one from behind; two from the far building and one from the sky; two off the roof, one down the building's front and one along its ceiling; and at the end, two down the end wall, one from behind and one from the far building.
 

@@ -83,9 +83,5 @@ func _leap_step(t: float, start: Vector2, end: Vector2) -> void:
 func _land(spot: Vector2) -> void:
 	var crawler := CRAWLER_SCENE.instantiate() as Crawler
 	crawler.position = spot
-	# It still belongs to the wave that sent it.
-	for group in get_groups():
-		if String(group).begins_with("wave_"):
-			crawler.add_to_group(group)
 	get_parent().add_child(crawler)
 	queue_free()

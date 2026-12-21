@@ -127,7 +127,8 @@ func _fire(on_floor: bool) -> void:
 func _enemies_in_reach() -> Array[Node2D]:
 	var found: Array[Node2D] = []
 	for body in melee_range.get_overlapping_bodies():
-		if body.is_in_group("enemies"):
+		# Barricades and the like take the wrench too.
+		if body.is_in_group("enemies") or body.is_in_group("breakable"):
 			found.append(body)
 	for area in melee_range.get_overlapping_areas():
 		if area.is_in_group("enemies"):

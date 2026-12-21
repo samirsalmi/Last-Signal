@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://scripts/levels/level1.gd" id="1_level"]
 [ext_resource type="PackedScene" path="res://scenes/characters/rafi.tscn" id="2_rafi"]
@@ -9,6 +9,7 @@
 [ext_resource type="Script" path="res://scripts/levels/wave_trigger.gd" id="7_wave"]
 [ext_resource type="Script" path="res://scripts/levels/spawn_point.gd" id="8_spawn"]
 [ext_resource type="Script" path="res://scripts/levels/level_exit.gd" id="9_exit"]
+[ext_resource type="Script" path="res://scripts/levels/barricade.gd" id="10_barricade"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_exit"]
 size = Vector2(40, 600)
@@ -111,6 +112,14 @@ limit_bottom = 420
 limit_smoothed = true
 position_smoothing_enabled = true
 position_smoothing_speed = 7.0
+
+[node name="Barricades" type="Node2D" parent="."]
+
+[node name="Checkpoint" type="StaticBody2D" parent="Barricades"]
+position = Vector2(2160, 300)
+script = ExtResource("10_barricade")
+size = Vector2(36, 84)
+max_health = 20
 
 [node name="Waves" type="Node2D" parent="."]
 
@@ -269,14 +278,3 @@ offset_bottom = 180.0
 theme_override_font_sizes/font_size = 18
 text = "End of the greybox level"
 horizontal_alignment = 1
-
-[node name="Go" type="Label" parent="Hud"]
-visible = false
-offset_left = 500.0
-offset_top = 140.0
-offset_right = 620.0
-offset_bottom = 176.0
-theme_override_colors/font_color = Color(1, 0.85, 0.3, 1)
-theme_override_font_sizes/font_size = 28
-text = "GO >>"
-horizontal_alignment = 2

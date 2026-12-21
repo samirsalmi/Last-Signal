@@ -436,10 +436,6 @@ func take_hit(_from: Node = null, damage: int = 1) -> void:
 func _die() -> void:
 	_dead = true
 	remove_from_group("enemies")
-	# A wave waits only for living Crawlers.
-	for group in get_groups():
-		if String(group).begins_with("wave_"):
-			remove_from_group(group)
 	if mode != Mode.NORMAL and _top_view:
 		# Dies where it is, seen from above.
 		body_shape.set_deferred("disabled", true)

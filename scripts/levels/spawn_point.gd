@@ -39,18 +39,15 @@ const BACKGROUND_SCENE := preload("res://scenes/enemies/background_crawler.tscn"
 @export var ceiling_max_x: float = 0.0
 
 
-## Sends this point's Crawlers. Each one is handed to `wave` (its WaveTrigger),
-## which keeps the screen locked until they are all dead.
-func send(level: Node, wave: WaveTrigger = null) -> void:
+## Sends this point's Crawlers, one after another.
+func send(level: Node) -> void:
 	for i in count:
 		var wait := delay if i == 0 else interval
 		if wait > 0.0:
 			await get_tree().create_timer(wait).timeout
 		if not is_inside_tree():
 			return
-		var node := _spawn_one(level, global_position + Vector2(i * spread, 0.0))
-		if wave != null:
-			wave.add_member(node)
+		_spawn_one(level, global_position + Vector2(i * spread, 0.0))
 
 
 func _spawn_one(level: Node, at: Vector2) -> Node:
