@@ -2,7 +2,9 @@
 
 A 2D side-scrolling run-and-gun for phones, made with **Godot 4.8** (Mobile renderer).
 
-Rafi "Wrench", the junkyard mechanic, is drawn as small frame-by-frame pixel sprites (about 64 pixels tall), in the spirit of classic arcade run-and-guns. The test level lets him run, jump and fire.
+Rafi "Wrench", the junkyard mechanic, is drawn as small frame-by-frame pixel sprites (about 64 pixels tall), in the spirit of classic arcade run-and-guns. The first level is a greybox of plain blocks where he fights waves of Crawlers.
+
+The game's design and roadmap are in [docs/PLAN.md](docs/PLAN.md).
 
 ## Running it
 
