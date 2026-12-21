@@ -125,7 +125,9 @@ A Crawler only stops to shoot when Rafi is about level with it. Higher up (on th
 
 ### Top-view art for walls and ceilings
 
-On walls, ceilings and the far buildings a Crawler should be seen from above. Add these animations to `crawler_frames.tres`, drawn from directly above with the head pointing up and centred on the canvas, and they are used with no code changes: `top_walk` (6 frames), `top_shoot` (3, the shot on the second) and `top_death` (4). Until they exist, the side view is turned to stand on the surface instead.
+On walls, ceilings and the far buildings a Crawler is seen from above. Those frames come from `crawler_topview.jpg` and sit in `crawler_frames.tres` as `top_walk` (6 frames), `top_shoot` (3, the shot on the second) and `top_death` (4). They are sized like the side view (the shell's length matches the side view's shell width) and centred on the shell, front pointing up; the canvas is 108x194.
+
+`crawler.gd` turns them to face where the Crawler is going: head down on a wall, head first along a ceiling. To shoot it turns to face Rafi and the bullet leaves from the muzzle flash (`MUZZLE_TOP`, 60 px ahead of the centre). It dies where it is with `top_death`. On a wall it is drawn on the wall's face (`top_inset`), with a hit area that reaches out past the face so Rafi's shots land; under a ceiling it hangs `top_ceiling_inset` below. If the top animations are ever removed, the turned side view comes back.
 
 ## The old cutout rig
 

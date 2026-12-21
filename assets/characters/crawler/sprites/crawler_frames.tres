@@ -24,6 +24,19 @@
 [ext_resource type="Texture2D" path="res://assets/characters/crawler/sprites/death/death_03.png" id="22_death_03"]
 [ext_resource type="Texture2D" path="res://assets/characters/crawler/sprites/death/death_04.png" id="23_death_04"]
 [ext_resource type="Texture2D" path="res://assets/characters/crawler/sprites/death/death_05.png" id="24_death_05"]
+[ext_resource type="Texture2D" path="res://assets/characters/crawler/sprites/top_walk/top_walk_00.png" id="25_top_walk_00"]
+[ext_resource type="Texture2D" path="res://assets/characters/crawler/sprites/top_walk/top_walk_01.png" id="26_top_walk_01"]
+[ext_resource type="Texture2D" path="res://assets/characters/crawler/sprites/top_walk/top_walk_02.png" id="27_top_walk_02"]
+[ext_resource type="Texture2D" path="res://assets/characters/crawler/sprites/top_walk/top_walk_03.png" id="28_top_walk_03"]
+[ext_resource type="Texture2D" path="res://assets/characters/crawler/sprites/top_walk/top_walk_04.png" id="29_top_walk_04"]
+[ext_resource type="Texture2D" path="res://assets/characters/crawler/sprites/top_walk/top_walk_05.png" id="30_top_walk_05"]
+[ext_resource type="Texture2D" path="res://assets/characters/crawler/sprites/top_shoot/top_shoot_00.png" id="31_top_shoot_00"]
+[ext_resource type="Texture2D" path="res://assets/characters/crawler/sprites/top_shoot/top_shoot_01.png" id="32_top_shoot_01"]
+[ext_resource type="Texture2D" path="res://assets/characters/crawler/sprites/top_shoot/top_shoot_02.png" id="33_top_shoot_02"]
+[ext_resource type="Texture2D" path="res://assets/characters/crawler/sprites/top_death/top_death_00.png" id="34_top_death_00"]
+[ext_resource type="Texture2D" path="res://assets/characters/crawler/sprites/top_death/top_death_01.png" id="35_top_death_01"]
+[ext_resource type="Texture2D" path="res://assets/characters/crawler/sprites/top_death/top_death_02.png" id="36_top_death_02"]
+[ext_resource type="Texture2D" path="res://assets/characters/crawler/sprites/top_death/top_death_03.png" id="37_top_death_03"]
 
 [resource]
 animations = [{
@@ -128,4 +141,58 @@ animations = [{
 "loop": false,
 "name": &"death",
 "speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("25_top_walk_00")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_top_walk_01")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_top_walk_02")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_top_walk_03")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_top_walk_04")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_top_walk_05")
+}],
+"loop": true,
+"name": &"top_walk",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("31_top_shoot_00")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_top_shoot_01")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_top_shoot_02")
+}],
+"loop": false,
+"name": &"top_shoot",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("34_top_death_00")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_top_death_01")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_top_death_02")
+}, {
+"duration": 1.0,
+"texture": ExtResource("37_top_death_03")
+}],
+"loop": false,
+"name": &"top_death",
+"speed": 8.0
 }]

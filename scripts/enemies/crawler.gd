@@ -9,11 +9,12 @@ extends CharacterBody2D
 ## wall or ceiling it uses the "top" animations (seen from above: top_walk,
 ## top_shoot, top_death) when the SpriteFrames has them, and otherwise the side
 ## view turned to stand on the surface. From there, and from a roof, it shoots
-## straight at Rafi.
+## straight at Rafi; seen from above it turns to face him first, so the shot
+## leaves from the muzzle flash.
 ##
 ## The side art faces left; facing right is a horizontal flip. Every side frame
 ## shares a 170x94 canvas with the feet at the node's origin. Top frames are
-## drawn centred on the node. Crawlers are slower shots than Rafi; they win by
+## drawn centred on the node, front pointing up. Crawlers are slower shots than Rafi; they win by
 ## numbers.
 
 ## How it is moving: on its feet, or arriving by one of the special routes.
@@ -26,6 +27,8 @@ const SHOT_MASK := 1 | 2
 ## Where a side-view Crawler's gun is, relative to its feet, facing left.
 const MUZZLE_FORWARD := Vector2(-56.0, -33.0)
 const MUZZLE_DIAG_UP := Vector2(-50.0, -74.0)
+## Where a top-view Crawler's gun ends, relative to its centre (front up).
+const MUZZLE_TOP := Vector2(-4.0, -60.0)
 ## Rafi's torso, relative to his feet: where aimed shots go.
 const TARGET_TORSO := Vector2(0.0, -35.0)
 
@@ -57,8 +60,10 @@ const TARGET_TORSO := Vector2(0.0, -35.0)
 ## Crawlers closer than this on the same floor push apart.
 @export var separation: float = 90.0
 @export var separation_speed: float = 60.0
-## With top-view art, how far onto the wall or below the ceiling it is drawn.
-@export var top_inset: float = 30.0
+## With top-view art: how far onto the wall's face it is drawn (its hit area
+## still reaches out past the face), and how far below a ceiling it hangs.
+@export var top_inset: float = 10.0
+@export var top_ceiling_inset: float = 40.0
 
 ## -1 left, 1 right.
 var facing: int = -1
@@ -78,6 +83,13 @@ var _aimed: bool = false
 var _top_view: bool = false
 var _side_offset: Vector2 = Vector2.ZERO
 var _flash: float = 0.0
+## Which way it faces while walking a wall or ceiling (top view), and where a
+## shot from there goes.
+var _travel_rotation: float = 0.0
+var _aim_dir: Vector2 = Vector2.UP
+var _side_shape: Shape2D
+var _side_shape_position: Vector2 = Vector2.ZERO
+var _top_shape: RectangleShape2D
 ## Where the special route ends: the ground line for EMERGE, the bottom of the
 ## wall for WALL.
 var _route_end_y: float = 0.0
@@ -98,6 +110,11 @@ func _ready() -> void:
 	_fire_timer = randf_range(0.3, 0.8 + fire_jitter)
 	_side_offset = sprite.offset
 	_top_view = sprite.sprite_frames.has_animation(&"top_walk")
+	_side_shape = body_shape.shape
+	_side_shape_position = body_shape.position
+	# Seen from above it is long and narrow, centred on the node.
+	_top_shape = RectangleShape2D.new()
+	_top_shape.size = Vector2(50.0, 90.0)
 	sprite.animation_finished.connect(_on_animation_finished)
 	sprite.frame_changed.connect(_on_frame_changed)
 	_face(facing)
@@ -122,8 +139,10 @@ func climb_down_wall(wall_x: float, side: int, bottom_y: float) -> void:
 	if _top_view:
 		# Seen from above, on the wall's face, head pointing down.
 		position.x = wall_x + side * top_inset
+		_travel_rotation = PI
 		rotation = PI
 		sprite.flip_h = false
+		_use_top_shape()
 	else:
 		# Side view turned: feet against the wall, head pointing down.
 		position.x = wall_x
@@ -136,10 +155,15 @@ func climb_down_wall(wall_x: float, side: int, bottom_y: float) -> void:
 ## over him or reaches the end of the ceiling.
 func crawl_ceiling(ceiling_y: float, min_x: float, max_x: float) -> void:
 	mode = Mode.CEILING
-	position.y = ceiling_y + (top_inset if _top_view else 0.0)
+	position.y = ceiling_y + (top_ceiling_inset if _top_view else 0.0)
 	_ceiling_min_x = min_x
 	_ceiling_max_x = max_x
 	rotation = PI
+	_travel_rotation = -PI / 2.0
+	if _top_view:
+		rotation = _travel_rotation
+		sprite.flip_h = false
+		_use_top_shape()
 	_play_route(&"walk")
 
 
@@ -213,12 +237,18 @@ func _move_on_route(delta: float) -> void:
 	if _action != &"":
 		return
 	_play_route(&"walk")
+	if _top_view:
+		rotation = _travel_rotation
 	var target := _target()
 	if target != null:
 		_fire_timer -= delta
 		var close := global_position.distance_to(target.global_position) < aimed_range
 		if _fire_timer <= 0.0 and close:
 			_fire_timer = fire_interval + randf() * fire_jitter
+			_aim_dir = (target.global_position + TARGET_TORSO - _route_center()).normalized()
+			if _top_view:
+				# Turn to face Rafi, so the shot leaves from the muzzle flash.
+				rotation = _aim_dir.angle() + PI / 2.0
 			_play_route(&"shoot", true)
 			_action = sprite.animation
 			return
@@ -239,13 +269,24 @@ func _move_on_route(delta: float) -> void:
 			dir = signf(dx)
 		if _top_view:
 			# Head first along the ceiling.
-			rotation = dir * PI / 2.0
+			_travel_rotation = dir * PI / 2.0
+			rotation = _travel_rotation
 		else:
 			# Upside down, the side art faces right unless flipped.
 			sprite.flip_h = dir < 0.0
 		position.x += dir * climb_speed * delta
 		if position.x <= _ceiling_min_x or position.x >= _ceiling_max_x:
 			_leave_route()
+
+
+func _use_top_shape() -> void:
+	body_shape.set_deferred("shape", _top_shape)
+	body_shape.position = Vector2.ZERO
+
+
+## The middle of its body, where aimed shots are measured from.
+func _route_center() -> Vector2:
+	return global_position if _top_view else to_global(Vector2(0.0, -38.0))
 
 
 func _wall_blocked() -> bool:
@@ -266,8 +307,10 @@ func _leave_route() -> void:
 		position.x -= _wall_side * (40.0 + (top_inset if _top_view else 0.0))
 	elif mode == Mode.CEILING:
 		# Stand it up in the space it hung in.
-		position.y += 78.0 - (top_inset if _top_view else 0.0)
+		position.y += 78.0 - (top_ceiling_inset if _top_view else 0.0)
 	rotation = 0.0
+	body_shape.set_deferred("shape", _side_shape)
+	body_shape.position = _side_shape_position
 	z_index = 0
 	sprite.offset = _side_offset
 	body_shape.set_deferred("disabled", false)
@@ -345,10 +388,11 @@ func _on_frame_changed() -> void:
 	var target := _target()
 	if mode == Mode.WALL or mode == Mode.CEILING:
 		if sprite.animation == _action and target != null:
-			# From the body's middle, straight at Rafi.
-			var origin := global_position if _top_view else to_global(Vector2(0.0, -38.0))
-			var dir := (target.global_position + TARGET_TORSO - origin).normalized()
-			_shoot(origin + dir * 30.0, dir)
+			if _top_view:
+				# It already faces Rafi: the shot leaves from the muzzle.
+				_shoot(to_global(MUZZLE_TOP), _aim_dir)
+			else:
+				_shoot(_route_center() + _aim_dir * 30.0, _aim_dir)
 		return
 	var flip := Vector2(-facing, 1.0)
 	if sprite.animation == &"shoot_forward":
