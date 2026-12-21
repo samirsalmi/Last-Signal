@@ -25,8 +25,8 @@ The right half of the screen is left free for the planned aim-and-shoot thumb.
 ## Project layout
 
 ```
-assets/characters/rafi/parts/   Rafi's 14 body-part images used by the rig
-assets/characters/rafi/source/  The original parts sheet (ignored by Godot)
+assets/characters/rafi/parts/   Rafi's 16 body-part images used by the rig
+assets/characters/rafi/source/  The original parts sheets (ignored by Godot)
 scenes/characters/rafi.tscn     Rafi: body, rig, animations
 scenes/levels/test_level.tscn   Flat ground, camera, touch controls (main scene)
 scenes/ui/touch_controls.tscn   Left-thumb walk stick
@@ -43,8 +43,8 @@ Rafi (CharacterBody2D)
 ├─ Visual (Node2D, scale 0.25; its x sign is the facing direction)
 │  └─ Skeleton2D
 │     └─ Hip ─ Pelvis
-│        ├─ ThighBack ─ LowerLegBack
-│        ├─ ThighFront ─ LowerLegFront
+│        ├─ ThighBack ─ ShinBack ─ BootBack
+│        ├─ ThighFront ─ ShinFront ─ BootFront
 │        └─ Torso ─ TorsoPart
 │           ├─ UpperArmBack ─ ForearmBack ─ HandBack
 │           ├─ Head ─ HeadPart
@@ -52,28 +52,31 @@ Rafi (CharacterBody2D)
 └─ AnimationPlayer (RESET, idle, walk)
 ```
 
-Each body part is a Sprite2D sitting under its Bone2D, so it follows the bone when the bone rotates. The animations only key bone rotations (plus the hip's height), never the sprites, so swapping an image doesn't touch the animations. Draw order is set with each part's **Z Index**: the back arm and back leg sit behind the body, the front arm in front of everything.
+Each body part is a Sprite2D sitting under its Bone2D, so it follows the bone when the bone rotates. The animations only key bone rotations (plus the hip's height), never the sprites, so swapping an image doesn't touch the animations. Draw order is set with each part's **Z Index**, following the full-body reference on the sheet: the fist arm hangs in front of the body, the gun arm's upper arm sits behind the overalls bib, and the far leg is behind the near leg.
 
 ### The part images
 
-`assets/characters/rafi/parts/` holds the 14 parts the rig uses, cut out of the parts sheet in `assets/characters/rafi/source/rafi_parts_sheet.jpg` (kept as the original; Godot ignores that folder).
+`assets/characters/rafi/parts/` holds the 16 images the rig uses. They were cut out of `assets/characters/rafi/source/rafi_parts_sheet_v2.png` (the earlier sheet is kept next to it; Godot ignores that folder).
+
+The pieces on the sheet were not drawn at one common scale, so each piece was resized on its own to match the full-body reference figure in the sheet's top-right cell, and every joint was placed where it sits on that figure.
 
 | File | Part | Joint it turns around |
 |---|---|---|
 | `head.png` | Head with cap | neck |
 | `torso.png` | Chest with overalls bib | waist |
 | `pelvis.png` | Waist with tool belt | the hip bone itself |
-| `upper_arm_front.png`, `upper_arm_back.png` | Upper arms | shoulder |
+| `upper_arm_front.png`, `upper_arm_back.png` | Upper arms (sleeves) | shoulder |
 | `forearm_front.png`, `forearm_back.png` | Forearms | elbow |
 | `hand_front.png` | Gloved hand holding the revolver | wrist |
 | `hand_back.png` | Gloved fist | wrist |
 | `hand_spare.png` | Open gloved hand, hidden until needed | wrist |
 | `thigh_front.png`, `thigh_back.png` | Thighs | hip joint |
-| `lower_leg_front.png`, `lower_leg_back.png` | Shin with the boot attached | knee |
+| `shin_front.png`, `shin_back.png` | Shins | knee |
+| `boot_front.png`, `boot_back.png` | Boots with the pant cuff | ankle |
 
-"Front" is the side nearer the camera. For now the boots are part of the lower legs, so the ankles don't bend. Separate boots can be added later as their own bones under the lower legs. The torso still has the short sleeve stubs from the sheet; the front one is covered by the front upper arm, and the back one reads as the far shoulder.
+"Front" and "back" follow the rows of the parts sheet. The sheet has no separate back shin or back boot, so `shin_back.png` and `boot_back.png` are darker copies of the front ones. The back forearm and the fist are turned slightly in the scene (their Sprite2D **Rotation**) so the arm hangs like it does on the reference. The torso keeps the navy sleeve stub from the sheet; the fist arm's upper arm covers it.
 
-All parts are drawn facing right, with limbs hanging straight down, at about 4x game size (Rafi is about 300 pixels tall in the art and about 76 game pixels tall on screen). The two forearms and the fist were turned upright when they were cut out, since the sheet has them lying sideways.
+Rafi is about 323 pixels tall in the art and about 81 game pixels tall on screen.
 
 ### Swapping in new art
 
