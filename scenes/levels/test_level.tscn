@@ -34,4 +34,4 @@ offset_right = 412.0
 offset_bottom = 31.0
 theme_override_colors/font_color = Color(1, 1, 1, 0.7)
 theme_override_font_sizes/font_size = 12
-text = "Walk: A/D or arrow keys. On a phone, slide your left thumb."
+text = "Run: A/D or arrows. Jump: Space. Fire: J. On a phone, slide your left thumb to run."
