@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/levels/test_level.gd" id="1_level"]
+[ext_resource type="PackedScene" path="res://scenes/characters/rafi.tscn" id="2_rafi"]
+[ext_resource type="PackedScene" path="res://scenes/ui/touch_controls.tscn" id="3_touch"]
+[ext_resource type="Script" path="res://scripts/levels/crawler_waves.gd" id="4_waves"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_ground"]
+
+[node name="TestLevel" type="Node2D"]
+script = ExtResource("1_level")
+
+[node name="Ground" type="StaticBody2D" parent="."]
+position = Vector2(0, 300)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
+shape = SubResource("WorldBoundaryShape2D_ground")
+
+[node name="Rafi" parent="." instance=ExtResource("2_rafi")]
+position = Vector2(320, 300)
+
+[node name="Camera2D" type="Camera2D" parent="Rafi"]
+position = Vector2(0, -60)
+position_smoothing_enabled = true
+position_smoothing_speed = 6.0
+
+[node name="CrawlerWaves" type="Node2D" parent="."]
+position = Vector2(0, 300)
+script = ExtResource("4_waves")
+
+[node name="TouchControls" parent="." instance=ExtResource("3_touch")]
+
+[node name="Hud" type="CanvasLayer" parent="."]
+
+[node name="Hint" type="Label" parent="Hud"]
+offset_left = 12.0
+offset_top = 8.0
+offset_right = 628.0
+offset_bottom = 31.0
+theme_override_colors/font_color = Color(1, 1, 1, 0.7)
+theme_override_font_sizes/font_size = 12
+text = "Run: A/D or arrows. Jump: Space. Fire: hold J (in the air it shoots down, up close it swings the wrench). Phone: slide left thumb to run."

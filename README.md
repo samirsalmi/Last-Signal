@@ -1,0 +1,140 @@
+# Last Signal
+
+A 2D side-scrolling run-and-gun for phones, made with **Godot 4.8** (Mobile renderer).
+
+Rafi "Wrench", the junkyard mechanic, is drawn as small frame-by-frame pixel sprites (about 64 pixels tall), in the spirit of classic arcade run-and-guns. The first level is a greybox of plain blocks where he fights waves of Crawlers.
+
+The game's design and roadmap are in [docs/PLAN.md](docs/PLAN.md).
+
+## Running it
+
+1. Open the folder in Godot 4.8 (Project Manager > Import > pick `project.godot`).
+2. Press **F5**. The test level opens with Rafi standing on the ground.
+
+Controls:
+
+- **Desktop:** A/D or the left/right arrow keys to run, Space (or W) to jump, J (or X) to fire forward; hold it to keep firing. In the air it shoots diagonally down. Next to an enemy, fire swings the wrench instead. Crawlers come in small waves.
+- **Phone:** put your left thumb anywhere on the left half of the screen and slide it left or right to run. Jumping and firing have no touch buttons yet. On desktop, clicking and dragging on the left half does the same, because mouse clicks are treated as touches.
+
+The right half of the screen is left free for the planned aim-and-shoot thumb.
+
+## Screen setup
+
+- Base resolution 640x360, landscape. The window opens at 1280x720 on desktop.
+- Stretch mode `viewport` with integer scaling and aspect `expand`: the game is drawn at 640x360 and scaled up by a whole number (3x on a 1080p phone), so pixels stay square and sharp. Wider phones show a bit more of the level.
+- Textures use nearest filtering, and 2D transforms snap to whole pixels.
+- Orientation is sensor landscape (either way up).
+
+## Project layout
+
+```
+assets/characters/rafi/sprites/   Rafi's sprite frames, one folder per animation
+assets/characters/rafi/sprites/rafi_frames.tres   SpriteFrames with all animations
+assets/characters/rafi/source/    The original sheets and drawings (ignored by Godot)
+assets/characters/rafi/parts/     Body parts of the old cutout rig (kept, unused)
+assets/characters/crawler/sprites/   Crawler frames and crawler_frames.tres
+assets/characters/crawler/source/    The Crawler's sheet and concept (ignored by Godot)
+scenes/combat/bullet.tscn         A shot, used by Rafi and enemies
+scenes/enemies/crawler.tscn       The Crawler enemy
+scenes/enemies/background_crawler.tscn   A far-away Crawler that leaps into the street
+scenes/characters/rafi.tscn       Rafi: body, collision, AnimatedSprite2D
+scenes/characters/rafi_cutout_rig.tscn   The old cutout rig (kept, unused)
+scenes/levels/level1_greybox.tscn Level 1 as plain blocks, with waves from every side (main scene)
+scenes/levels/test_level.tscn     Flat ground with endless Crawler waves
+scenes/ui/touch_controls.tscn     Left-thumb run stick
+scripts/characters/rafi.gd        Running, jumping, firing and picking the animation
+scripts/combat/bullet.gd          Flies straight and hits the first thing it touches
+scripts/enemies/crawler.gd        Crawler: walk up, stop, shoot, get hit, die
+scripts/levels/crawler_waves.gd   Test level: sends Crawlers in small groups, one group after another
+scripts/levels/level1.gd          Level 1 greybox root
+scripts/levels/grey_block.gd      A solid block (ground, building, wall) sized in the inspector
+scripts/levels/greybox_decor.gd   Signs, the sewer hole, pillars (no collision)
+scripts/levels/background_layer.gd   Far buildings that scroll slower than the street
+scripts/levels/wave_trigger.gd    Starts a wave when Rafi first walks into its zone
+scripts/levels/spawn_point.gd     Where and how a wave's Crawlers arrive
+scripts/levels/level_exit.gd      The end of the level
+scripts/levels/barricade.gd       A checkpoint barricade Rafi has to shoot down
+scripts/levels/debris_burst.gd    Chunks and dust when something breaks
+scripts/enemies/background_crawler.gd   Climbs a far wall, then leaps into the street
+scripts/levels/test_level.gd      Draws the test ground
+scripts/ui/touch_move_stick.gd    Touch stick that presses move_left / move_right
+```
+
+## Rafi's sprites
+
+Rafi is an `AnimatedSprite2D` using `rafi_frames.tres`. Every frame was cut out of the sheets in `assets/characters/rafi/source/`, with the green removed and the edges made crisp: idle and death from `rafi_sheet1_idle_run.jpg` and `rafi_sheet4_melee_hit_death.jpg`, shooting from `rafi_sheet2_shoot.jpg`, air shooting from `rafi_sheet3_jump.jpg`, and run, jump and melee from the redrawn `rafi_fix_run.jpg`, `rafi_fix_jump.jpg` and `rafi_fix_melee.jpg`. In all of them the revolver is in Rafi's near hand (the wrench takes that hand during melee).
+
+The sheets came at slightly different scales, so each sheet was resized to match the others by head size, with Rafi about 64 pixels tall standing. Every frame sits on the same 120x76 canvas with the feet on one line and the body centred, so switching animations never makes him jump. The sprite's offset puts the feet at the node's origin. Facing left is `flip_h`.
+
+| Animation | Frames | Speed (fps) | Loops |
+|---|---|---|---|
+| `idle` | 4 | 6 | yes |
+| `run` | 8 | 12 | yes |
+| `shoot_forward`, `shoot_diag_up`, `shoot_up` | 3 each (aim, fire, recover) | 12 | no |
+| `jump_rise` | 2 (crouch, rise) | 12 | no |
+| `jump_peak`, `jump_fall`, `jump_land` | 1 each | | no |
+| `air_shoot_diag_down`, `air_shoot_down` | 3 each | 12 | no |
+| `melee` | 4 (short wind-up, longer impact) | about 0.22 s in total | no |
+| `hit` | 2 | 10 | no |
+| `death` | 6 | 8 | no |
+
+The controller in `rafi.gd` plays idle, run, the jump frames (by vertical speed) and the landing frame. The fire button shoots (`shoot_forward` on the ground, `air_shoot_diag_down` in the air), except when an enemy is within reach in front of Rafi on the ground: then he swings the wrench (`melee`) instead. Melee never has its own button. Reach is the `MeleeRange` area in front of him; anything in the `enemies` group inside it counts, and on the impact frame each one gets `take_hit()` if it has it. Firing or swinging on the ground plants Rafi's feet for those few frames, since there's no separate upper body yet. The other animations are in the SpriteFrames, ready to be wired up.
+
+Holding fire shoots every 0.14 s. Shots leave the gun on the flash frame of `shoot_forward` and `air_shoot_diag_down`. A jump can cut a ground shot short, so holding fire never pins Rafi down. A wrench hit counts as three bullets. Rafi runs at 130 px/s, and his animations play at 1.25x their listed speed (the sprite's `speed_scale`). He walks through enemies rather than bumping into them. When an enemy shot lands, Rafi plays `hit` and blinks for 0.8 s, during which further shots pass through. There are no lives yet.
+
+### Replacing a frame
+
+Each frame is its own PNG, for example `assets/characters/rafi/sprites/run/run_03.png`. To swap one, draw it on the same 120x76 canvas with the feet touching row 74 and the body centred on column 60, then save it over the old file. Godot re-imports it and the animation picks it up.
+
+Godot creates a `.import` file next to each image (and `.uid` files next to scripts). Commit those; the `.godot/` cache folder is ignored.
+
+## The Crawler
+
+The first enemy, a walking gun turret a little taller than Rafi (78 px to his 64), sized so its gun fires at the height of his belt and lower chest. Its frames were cut the same way as Rafi's, at a size where its pixels match his. The walk comes from `crawler_walk_v2.jpg` and everything else from `crawler_sheet.jpg`. Every frame sits on a 170x94 canvas with the feet on row 91, centred on column 85. The art faces left; facing right is `flip_h`.
+
+| Animation | Frames | Speed (fps) | Loops |
+|---|---|---|---|
+| `idle` | 4 | 6 | yes |
+| `walk` | 6 | 10 | yes |
+| `shoot_forward`, `shoot_diag_up` | 3 each (aim, fire, recover) | 12 | no |
+| `hit` | 2 | 12 | no |
+| `death` | 6, ending in a smoking wreck | 10 | no |
+
+Like Rafi's, these play at 1.25x. `crawler.gd` walks toward Rafi (the node in the `player` group) and stops about 160 to 200 px away. From there it fires every 1.6 to 2.1 s, much slower than Rafi: straight ahead at his torso, which he can jump over, or diagonally up when he is in the air above and in front of it. It has 6 health: a bullet takes 1, the wrench takes 3. When it dies it leaves the `enemies` group, plays the death frames, keeps the wreck for 1 s and fades out. Its collision box is its real body, and Rafi's shots hit it there.
+
+`crawler_waves.gd` (the `CrawlerWaves` node in the test level) sends groups of 2, 3, 2 and 4 Crawlers, then starts over. Each group walks in from just off screen, usually ahead of Rafi and every third one from behind. The next group comes 1.2 s after the last Crawler of the previous group is gone. Each Crawler further back in a group stops a bit further away, so a group lines up.
+
+## Level 1 greybox
+
+`level1_greybox.tscn` is the first level as plain coloured blocks, to test the layout and the waves before any art. It is about four screens long: a street with a sewer hole, a building whose upper floors stand over the street on two pillars (Rafi walks underneath), and an end wall with the exit in front of it. Far buildings scroll at 60% speed behind it.
+
+Crawlers arrive from every side, in six ways (`SpawnPoint.kind`):
+
+| Kind | How it arrives |
+|---|---|
+| `WALK` | On its feet: ahead, from behind, or off the roof (it walks off the edge and drops) |
+| `FALL` | Drops in from above the screen |
+| `SEWER` | Climbs up out of the ground at the marker, hidden behind the street until it is out |
+| `WALL` | Walks head first down a wall, shooting at Rafi on the way, then steps off |
+| `CEILING` | Hangs under a ceiling, crawls toward Rafi shooting at him, and drops when it is over him |
+| `BACKGROUND` | Small and dark on a far building, climbs down, then leaps into the street and becomes a normal Crawler. It can't be hit before it lands |
+
+Waves are set off by how far Rafi has got. Each `WaveTrigger` under `Waves` has a zone (`zone_x`, `width`); the first time Rafi walks into it, every `SpawnPoint` under that trigger sends its Crawlers (`count`, `delay`, `interval`, and `spread` to set each one further along than the last). The screen keeps scrolling: if Rafi runs on, the Crawlers he left behind chase him. Leave the triggers at the level's origin, so a spawn point's position is its place in the level, and drag the markers to move them. In the editor, trigger zones show as yellow strips and spawn points as labelled dots.
+
+Rafi is only held back at special places, like a checkpoint or, later, a boss, and then by something in the level rather than on screen: a `Barricade` (under `Barricades`) blocks the street until he breaks it. Sandbags and scrap plates stand in for the art. His bullets (1 each) and wrench (3) wear it down; Crawler shots don't. It flashes and shakes when hit, cracks and loses its top rows as it weakens, and bursts into chunks and dust when it breaks. A bomb can use the same `take_hit` later. The greybox level has one, 20 hits strong, at x 2160, before the last wave at the end wall.
+
+The level has five waves: two Crawlers ahead; two from the sewer and one from behind; two from the far building and one from the sky; two off the roof, one down the building's front and one along its ceiling; and at the end, two down the end wall, one from behind and one from the far building.
+
+The blocks use `grey_block.gd`: the node's position is the block's top-left corner and `size` sets both the drawing and the collision.
+
+A Crawler only stops to shoot when Rafi is about level with it. Higher up (on the roof) it keeps walking toward him, firing aimed shots on the way, and drops off the edge. On walls and ceilings it stops to fire aimed shots at the same slow rate. Off screen it always walks in rather than shooting from out of sight, and Crawlers standing close on the same floor push apart. A Crawler on a wall waits rather than climb over another one lower down.
+
+### Top-view art for walls and ceilings
+
+On walls, ceilings and the far buildings a Crawler is seen from above. Those frames come from `crawler_topview.jpg` and sit in `crawler_frames.tres` as `top_walk` (6 frames), `top_shoot` (3, the shot on the second) and `top_death` (4). They are sized like the side view (the shell's length matches the side view's shell width) and centred on the shell, front pointing up; the canvas is 108x194.
+
+`crawler.gd` turns them to face where the Crawler is going: head down on a wall, head first along a ceiling. To shoot it turns to face Rafi and the bullet leaves from the muzzle flash (`MUZZLE_TOP`, 60 px ahead of the centre). It dies where it is with `top_death`. On a wall it is drawn on the wall's face (`top_inset`), with a hit area that reaches out past the face so Rafi's shots land; under a ceiling it hangs `top_ceiling_inset` below. If the top animations are ever removed, the turned side view comes back.
+
+## The old cutout rig
+
+Before the sprites, Rafi was a Skeleton2D cutout rig. Its scene (`scenes/characters/rafi_cutout_rig.tscn`), script (`scripts/characters/rafi_cutout.gd`) and part images (`assets/characters/rafi/parts/`) are kept for reference but aren't used by the game.
