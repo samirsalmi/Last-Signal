@@ -149,17 +149,47 @@ func _run_shot() -> StringName:
 	return &"run_shoot_forward"
 
 
+## Where each frame sits in the stride, from 0 (legs passing, right after
+## a step) to 1. The run row and the run-and-shoot rows were drawn with their
+## legs on different frames, so switching by frame number made the legs jump.
+## Switching by stride position keeps the step going.
+const RUN_PHASE := [0.875, 0.0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75]
+const RUN_SHOT_PHASE := [0.8, 0.9, 0.0, 0.167, 0.333, 0.5, 0.6, 0.7]
+
+
 ## Switches between the run and the run-and-shoot rows without the legs
-## skipping: they share the same 8-step stride.
+## skipping: the new row picks up at the same point of the stride.
 func _play_run(anim: StringName) -> void:
 	if sprite.animation == anim:
 		return
-	var in_stride := sprite.animation == &"run" or sprite.animation in RUN_SHOTS
+	var from: StringName = sprite.animation
+	var in_stride := from == &"run" or from in RUN_SHOTS
 	var frame := sprite.frame
 	var progress := sprite.frame_progress
 	sprite.play(anim)
 	if in_stride:
-		sprite.set_frame_and_progress(frame, progress)
+		if from in RUN_SHOTS and anim in RUN_SHOTS:
+			# Same legs in every run-and-shoot row: only the arms change.
+			sprite.set_frame_and_progress(frame, progress)
+			return
+		var phase := _stride_phase(from, frame, progress)
+		var table: Array = RUN_PHASE if anim == &"run" else RUN_SHOT_PHASE
+		var best := 0
+		var best_gap := 2.0
+		for i in table.size():
+			var gap := fposmod(phase - table[i], 1.0)
+			if gap < best_gap:
+				best_gap = gap
+				best = i
+		var span := fposmod(float(table[(best + 1) % table.size()]) - float(table[best]), 1.0)
+		sprite.set_frame_and_progress(best, clampf(best_gap / span, 0.0, 0.99))
+
+
+func _stride_phase(anim: StringName, frame: int, progress: float) -> float:
+	var table: Array = RUN_PHASE if anim == &"run" else RUN_SHOT_PHASE
+	var here: float = table[frame]
+	var next: float = table[(frame + 1) % table.size()]
+	return fposmod(here + fposmod(next - here, 1.0) * progress, 1.0)
 
 
 ## Fire button: a quick wrench hit when an enemy is within reach in front,
