@@ -111,15 +111,21 @@ Crawlers arrive from every side, in six ways (`SpawnPoint.kind`):
 | `WALK` | On its feet: ahead, from behind, or off the roof (it walks off the edge and drops) |
 | `FALL` | Drops in from above the screen |
 | `SEWER` | Climbs up out of the ground at the marker, hidden behind the street until it is out |
-| `WALL` | Walks head first down a wall (the walk frames turned 90 degrees), then steps off |
-| `CEILING` | Hangs under a ceiling (turned 180 degrees), crawls toward Rafi and drops when it is over him |
+| `WALL` | Walks head first down a wall, shooting at Rafi on the way, then steps off |
+| `CEILING` | Hangs under a ceiling, crawls toward Rafi shooting at him, and drops when it is over him |
 | `BACKGROUND` | Small and dark on a far building, climbs down, then leaps into the street and becomes a normal Crawler. It can't be hit before it lands |
 
-Waves are set off by how far Rafi has got. Each `WaveTrigger` under `Waves` has a zone (`zone_x`, `width`); the first time Rafi walks into it, every `SpawnPoint` under that trigger sends its Crawlers (`count`, `delay`, `interval`). Leave the triggers at the level's origin, so a spawn point's position is its place in the level, and drag the markers to move them. In the editor, trigger zones show as yellow strips and spawn points as labelled dots.
+Waves are set off by how far Rafi has got. Each `WaveTrigger` under `Waves` has a zone (`zone_x`, `width`); the first time Rafi walks into it, every `SpawnPoint` under that trigger sends its Crawlers (`count`, `delay`, `interval`, and `spread` to set each one further along than the last). The screen then locks: the camera stops scrolling and two invisible walls (physics layer 5, `player_bounds`, which only Rafi collides with) keep him on screen until every Crawler of that wave is dead. Then "GO >>" flashes and the level scrolls again. Turn `lock_screen` off on a trigger to skip the lock. Leave the triggers at the level's origin, so a spawn point's position is its place in the level, and drag the markers to move them. In the editor, trigger zones show as yellow strips and spawn points as labelled dots.
 
 The level has five waves: two Crawlers ahead; two from the sewer and one from behind; two from the far building and one from the sky; two off the roof, one down the building's front and one along its ceiling; and at the end, two down the end wall, one from behind and one from the far building.
 
-The blocks use `grey_block.gd`: the node's position is the block's top-left corner and `size` sets both the drawing and the collision. A Crawler only stops to shoot when Rafi is about level with it; higher up (on the roof) it keeps walking toward him and drops off the edge.
+The blocks use `grey_block.gd`: the node's position is the block's top-left corner and `size` sets both the drawing and the collision.
+
+A Crawler only stops to shoot when Rafi is about level with it. Higher up (on the roof) it keeps walking toward him, firing aimed shots on the way, and drops off the edge. On walls and ceilings it stops to fire aimed shots at the same slow rate. Off screen it always walks in rather than shooting from out of sight, and Crawlers standing close on the same floor push apart. A Crawler on a wall waits rather than climb over another one lower down.
+
+### Top-view art for walls and ceilings
+
+On walls, ceilings and the far buildings a Crawler should be seen from above. Add these animations to `crawler_frames.tres`, drawn from directly above with the head pointing up and centred on the canvas, and they are used with no code changes: `top_walk` (6 frames), `top_shoot` (3, the shot on the second) and `top_death` (4). Until they exist, the side view is turned to stand on the surface instead.
 
 ## The old cutout rig
 

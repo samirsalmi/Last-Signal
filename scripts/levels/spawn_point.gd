@@ -31,42 +31,49 @@ const BACKGROUND_SCENE := preload("res://scenes/enemies/background_crawler.tscn"
 @export var wall_side: int = 1
 ## WALL: where the wall ends and it steps off. CEILING: unused.
 @export var end_y: float = 300.0
+## Each Crawler after the first appears this much further along x, so a group
+## doesn't arrive on one spot (negative to go left).
+@export var spread: float = 0.0
 ## CEILING: the stretch of ceiling it may crawl along.
 @export var ceiling_min_x: float = 0.0
 @export var ceiling_max_x: float = 0.0
 
 
-func send(level: Node) -> void:
+## Sends this point's Crawlers. Each one is handed to `wave` (its WaveTrigger),
+## which keeps the screen locked until they are all dead.
+func send(level: Node, wave: WaveTrigger = null) -> void:
 	for i in count:
 		var wait := delay if i == 0 else interval
 		if wait > 0.0:
 			await get_tree().create_timer(wait).timeout
 		if not is_inside_tree():
 			return
-		_spawn_one(level)
+		var node := _spawn_one(level, global_position + Vector2(i * spread, 0.0))
+		if wave != null:
+			wave.add_member(node)
 
 
-func _spawn_one(level: Node) -> void:
+func _spawn_one(level: Node, at: Vector2) -> Node:
 	if kind == Kind.BACKGROUND:
 		var layer := get_tree().get_first_node_in_group("background_layer") as Node2D
 		var far := BACKGROUND_SCENE.instantiate() as Node2D
 		if layer != null:
 			layer.add_child(far)
-			far.global_position = global_position
 		else:
 			level.add_child(far)
-			far.global_position = global_position
-		return
+		far.global_position = at
+		return far
 	var crawler := CRAWLER_SCENE.instantiate() as Crawler
 	level.add_child(crawler)
-	crawler.global_position = global_position
+	crawler.global_position = at
 	match kind:
 		Kind.SEWER:
-			crawler.emerge_from(global_position.y)
+			crawler.emerge_from(at.y)
 		Kind.WALL:
-			crawler.climb_down_wall(global_position.x, wall_side, end_y)
+			crawler.climb_down_wall(at.x, wall_side, end_y)
 		Kind.CEILING:
-			crawler.crawl_ceiling(global_position.y, ceiling_min_x, ceiling_max_x)
+			crawler.crawl_ceiling(at.y, ceiling_min_x, ceiling_max_x)
+	return crawler
 
 
 func _draw() -> void:
