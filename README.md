@@ -11,7 +11,7 @@ Rafi "Wrench", the junkyard mechanic, is drawn as small frame-by-frame pixel spr
 
 Controls:
 
-- **Desktop:** A/D or the left/right arrow keys to run, Space (or W) to jump, J (or X) to fire forward.
+- **Desktop:** A/D or the left/right arrow keys to run, Space (or W) to jump, J (or X) to fire forward. Next to an enemy, fire swings the wrench instead (try it on the crate).
 - **Phone:** put your left thumb anywhere on the left half of the screen and slide it left or right to run. Jumping and firing have no touch buttons yet. On desktop, clicking and dragging on the left half does the same, because mouse clicks are treated as touches.
 
 The right half of the screen is left free for the planned aim-and-shoot thumb.
@@ -41,7 +41,7 @@ scripts/ui/touch_move_stick.gd    Touch stick that presses move_left / move_righ
 
 ## Rafi's sprites
 
-Rafi is an `AnimatedSprite2D` using `rafi_frames.tres`. Every frame was cut out of the four sheets in `assets/characters/rafi/source/` (`rafi_sheet1_idle_run.jpg`, `rafi_sheet2_shoot.jpg`, `rafi_sheet3_jump.jpg`, `rafi_sheet4_melee_hit_death.jpg`), with the green removed and the edges made crisp.
+Rafi is an `AnimatedSprite2D` using `rafi_frames.tres`. Every frame was cut out of the sheets in `assets/characters/rafi/source/`, with the green removed and the edges made crisp: idle and death from `rafi_sheet1_idle_run.jpg` and `rafi_sheet4_melee_hit_death.jpg`, shooting from `rafi_sheet2_shoot.jpg`, air shooting from `rafi_sheet3_jump.jpg`, and run, jump and melee from the redrawn `rafi_fix_run.jpg`, `rafi_fix_jump.jpg` and `rafi_fix_melee.jpg`. In all of them the revolver is in Rafi's near hand (the wrench takes that hand during melee).
 
 The sheets came at slightly different scales, so each sheet was resized to match the others by head size, with Rafi about 64 pixels tall standing. Every frame sits on the same 120x76 canvas with the feet on one line and the body centred, so switching animations never makes him jump. The sprite's offset puts the feet at the node's origin. Facing left is `flip_h`.
 
@@ -53,11 +53,13 @@ The sheets came at slightly different scales, so each sheet was resized to match
 | `jump_rise` | 2 (crouch, rise) | 12 | no |
 | `jump_peak`, `jump_fall`, `jump_land` | 1 each | | no |
 | `air_shoot_diag_down`, `air_shoot_down` | 3 each | 12 | no |
-| `melee` | 4 | 12 | no |
+| `melee` | 4 (short wind-up, longer impact) | about 0.22 s in total | no |
 | `hit` | 2 | 10 | no |
 | `death` | 6 | 8 | no |
 
-The controller in `rafi.gd` plays idle, run, the jump frames (by vertical speed) and the landing frame, `shoot_forward` on the ground and `air_shoot_diag_down` in the air. Firing on the ground plants Rafi's feet for the three shot frames, since there's no separate upper body yet. The other animations are in the SpriteFrames, ready to be wired up.
+The controller in `rafi.gd` plays idle, run, the jump frames (by vertical speed) and the landing frame. The fire button shoots (`shoot_forward` on the ground, `air_shoot_diag_down` in the air), except when an enemy is within reach in front of Rafi on the ground: then he swings the wrench (`melee`) instead. Melee never has its own button. Reach is the `MeleeRange` area in front of him; anything in the `enemies` group inside it counts, and on the impact frame each one gets `take_hit()` if it has it. Firing or swinging on the ground plants Rafi's feet for those few frames, since there's no separate upper body yet. The other animations are in the SpriteFrames, ready to be wired up.
+
+The test level has a placeholder crate (`scripts/levels/test_target.gd`, in the `enemies` group) that flashes and shakes when the wrench hits it.
 
 ### Replacing a frame
 

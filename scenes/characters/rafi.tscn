@@ -6,8 +6,12 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(16, 56)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_melee"]
+size = Vector2(26, 48)
+
 [node name="Rafi" type="CharacterBody2D"]
 collision_layer = 2
+collision_mask = 5
 script = ExtResource("1_rafi")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
@@ -20,3 +24,12 @@ sprite_frames = ExtResource("2_frames")
 animation = &"idle"
 autoplay = "idle"
 offset = Vector2(0, -36)
+
+[node name="MeleeRange" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MeleeRange"]
+position = Vector2(19, -28)
+shape = SubResource("RectangleShape2D_melee")

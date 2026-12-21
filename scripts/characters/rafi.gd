@@ -13,6 +13,8 @@ extends CharacterBody2D
 @export var land_time: float = 0.1
 ## Vertical speed (px/s) under which the jump counts as at its peak.
 @export var peak_band: float = 110.0
+## The melee frame where the wrench connects (0-based).
+@export var melee_impact_frame: int = 2
 
 var facing: int = 1
 
@@ -22,10 +24,13 @@ var _land_timer: float = 0.0
 var _was_on_floor: bool = true
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+## Reach of the wrench, in front of Rafi. Mirrors with the facing.
+@onready var melee_range: Area2D = $MeleeRange
 
 
 func _ready() -> void:
 	sprite.animation_finished.connect(_on_animation_finished)
+	sprite.frame_changed.connect(_on_frame_changed)
 
 
 func _physics_process(delta: float) -> void:
@@ -37,17 +42,18 @@ func _physics_process(delta: float) -> void:
 	if not is_zero_approx(direction):
 		facing = 1 if direction > 0.0 else -1
 		sprite.flip_h = facing < 0
+		melee_range.scale.x = facing
 
 	if Input.is_action_just_pressed("jump") and on_floor and _action == &"":
 		velocity.y = jump_velocity
 		_play(&"jump_rise", true)
 
 	if Input.is_action_just_pressed("shoot"):
-		_start_action(&"shoot_forward" if on_floor else &"air_shoot_diag_down")
+		_fire(on_floor)
 
-	# Plant the feet while firing on the ground (there's no separate upper body yet).
-	var firing_on_ground := on_floor and _action == &"shoot_forward"
-	velocity.x = 0.0 if firing_on_ground else direction * run_speed
+	# Plant the feet while firing or swinging on the ground (no separate upper body yet).
+	var busy_on_ground := on_floor and (_action == &"shoot_forward" or _action == &"melee")
+	velocity.x = 0.0 if busy_on_ground else direction * run_speed
 
 	move_and_slide()
 	on_floor = is_on_floor()
@@ -78,6 +84,37 @@ func _update_animation(on_floor: bool, direction: float) -> void:
 		_play(&"run")
 	else:
 		_play(&"idle")
+
+
+## Fire button: a quick wrench hit when an enemy is within reach in front,
+## otherwise a shot. Melee never has its own button.
+func _fire(on_floor: bool) -> void:
+	if _action == &"melee":
+		return
+	if on_floor and not _enemies_in_reach().is_empty():
+		_start_action(&"melee")
+	elif on_floor:
+		_start_action(&"shoot_forward")
+	else:
+		_start_action(&"air_shoot_diag_down")
+
+
+func _enemies_in_reach() -> Array[Node2D]:
+	var found: Array[Node2D] = []
+	for body in melee_range.get_overlapping_bodies():
+		if body.is_in_group("enemies"):
+			found.append(body)
+	for area in melee_range.get_overlapping_areas():
+		if area.is_in_group("enemies"):
+			found.append(area)
+	return found
+
+
+func _on_frame_changed() -> void:
+	if sprite.animation == &"melee" and sprite.frame == melee_impact_frame:
+		for enemy in _enemies_in_reach():
+			if enemy.has_method("take_hit"):
+				enemy.take_hit(self)
 
 
 func _start_action(anim: StringName) -> void:

@@ -199,13 +199,13 @@ animations = [{
 "speed": 12.0
 }, {
 "frames": [{
-"duration": 1.0,
+"duration": 0.7,
 "texture": ExtResource("33_melee_00")
 }, {
 "duration": 1.0,
 "texture": ExtResource("34_melee_01")
 }, {
-"duration": 1.0,
+"duration": 1.3,
 "texture": ExtResource("35_melee_02")
 }, {
 "duration": 1.0,
@@ -213,7 +213,7 @@ animations = [{
 }],
 "loop": false,
 "name": &"melee",
-"speed": 12.0
+"speed": 18.0
 }, {
 "frames": [{
 "duration": 1.0,
