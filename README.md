@@ -13,8 +13,8 @@ The game's design and roadmap are in [docs/PLAN.md](docs/PLAN.md).
 
 Controls:
 
-- **Desktop:** A/D or the left/right arrow keys to run, Space (or W) to jump, J (or X) to fire forward; hold it to keep firing. In the air it shoots diagonally down. Next to an enemy (or a barricade), fire swings the wrench instead.
-- **Phone:** put your left thumb anywhere on the left half of the screen and slide it left or right to run. On the right are a JUMP button and a FIRE button (hold it to keep firing); both work together. On desktop, clicking does the same, because mouse clicks are treated as touches.
+- **Desktop:** A/D or the left/right arrow keys to run, Space (or K) to jump, J (or X) to fire; hold it to keep firing. Hold W or the up arrow to aim up (diagonally while running), and S or the down arrow in the air to shoot straight down; otherwise shots go ahead on the ground and diagonally down in the air. Next to an enemy (or a barricade), fire swings the wrench instead.
+- **Phone:** put your left thumb anywhere on the left half of the screen and slide it to run; push it up to aim up, up and to the side to aim diagonally, and down in the air to shoot down. On the right are a JUMP button and a FIRE button (hold it to keep firing), placed from the bottom-right corner so they stay under the thumb on wide phones. On desktop, clicking does the same, because mouse clicks are treated as touches.
 
 ### Web build
 
@@ -24,12 +24,12 @@ Controls:
 godot --headless --export-release "Web" build/web/index.html
 ```
 
-Serve the `build/web` folder from any web server and open `index.html`. `build/` is ignored by git.
+Serve the `build/web` folder from any web server and open `index.html`. `build/` is ignored by git. The preset adds `web/head_include.html` to the page: a Full screen button (which also turns the phone to landscape where the browser allows it) and a note to turn the phone sideways when it is held upright.
 
 ## Screen setup
 
 - Base resolution 640x360, landscape. The window opens at 1280x720 on desktop.
-- Stretch mode `viewport` with integer scaling and aspect `expand`: the game is drawn at 640x360 and scaled up by a whole number (3x on a 1080p phone), so pixels stay square and sharp. Wider phones show a bit more of the level.
+- Stretch mode `viewport` with fractional scaling and aspect `expand`: the game is drawn at 640x360 and scaled up to fill the screen, even when that isn't a whole number (whole-number scaling left the game small in a phone browser). Wider phones show a bit more of the level.
 - Textures use nearest filtering, and 2D transforms snap to whole pixels.
 - Orientation is sensor landscape (either way up).
 

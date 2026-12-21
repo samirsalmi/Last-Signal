@@ -7,6 +7,17 @@ extends CharacterBody2D
 ## horizontal flip.
 
 const BULLET_SCENE := preload("res://scenes/combat/bullet.tscn")
+## Each shooting animation: where the bullet leaves the gun (read off the flash
+## in the art, relative to the feet, facing right) and which way it flies.
+const SHOTS := {
+	&"shoot_forward": [Vector2(40.0, -50.0), Vector2(1.0, 0.0)],
+	&"shoot_diag_up": [Vector2(34.0, -64.0), Vector2(1.0, -1.0)],
+	&"shoot_up": [Vector2(12.0, -68.0), Vector2(0.0, -1.0)],
+	&"air_shoot_diag_down": [Vector2(24.0, -22.0), Vector2(1.0, 1.0)],
+	&"air_shoot_down": [Vector2(14.0, -6.0), Vector2(0.0, 1.0)],
+}
+## Ground shots that plant Rafi's feet while they play.
+const PLANTED := [&"shoot_forward", &"shoot_diag_up", &"shoot_up", &"melee", &"hit"]
 
 ## Physics layers (bit values): world 1, enemies 4.
 const SHOT_MASK := 1 | 4
@@ -68,7 +79,7 @@ func _physics_process(delta: float) -> void:
 		melee_range.scale.x = facing
 
 	# A jump can cut a ground shot short, so holding fire never pins Rafi down.
-	var can_jump := _action == &"" or _action == &"shoot_forward"
+	var can_jump := _action == &"" or (_action in SHOTS and on_floor)
 	if Input.is_action_just_pressed("jump") and on_floor and can_jump:
 		velocity.y = jump_velocity
 		_action = &""
@@ -79,7 +90,7 @@ func _physics_process(delta: float) -> void:
 		_fire(on_floor)
 
 	# Plant the feet while firing, swinging or reeling on the ground (no separate upper body yet).
-	var busy_on_ground := on_floor and _action in [&"shoot_forward", &"melee", &"hit"]
+	var busy_on_ground := on_floor and _action in PLANTED
 	velocity.x = 0.0 if busy_on_ground else direction * run_speed
 
 	move_and_slide()
@@ -114,15 +125,26 @@ func _update_animation(on_floor: bool, direction: float) -> void:
 
 
 ## Fire button: a quick wrench hit when an enemy is within reach in front,
-## otherwise a shot. Melee never has its own button.
+## otherwise a shot aimed with up/down (the left thumb stick on a phone).
+## Melee never has its own button.
+##
+## On the ground: up shoots straight up, up while running shoots diagonally
+## up, anything else shoots ahead. In the air: up works the same, down shoots
+## straight down, and otherwise the shot goes diagonally down.
 func _fire(on_floor: bool) -> void:
 	if _action == &"melee" or _action == &"hit":
 		return
 	_fire_cooldown = fire_interval
-	if on_floor and not _enemies_in_reach().is_empty():
+	var aim := Input.get_axis("aim_up", "aim_down")
+	var running := not is_zero_approx(Input.get_axis("move_left", "move_right"))
+	if aim < -0.5:
+		_start_action(&"shoot_diag_up" if running else &"shoot_up")
+	elif on_floor and not _enemies_in_reach().is_empty():
 		_start_action(&"melee")
 	elif on_floor:
 		_start_action(&"shoot_forward")
+	elif aim > 0.5 and not running:
+		_start_action(&"air_shoot_down")
 	else:
 		_start_action(&"air_shoot_diag_down")
 
@@ -144,12 +166,10 @@ func _on_frame_changed() -> void:
 		for enemy in _enemies_in_reach():
 			if enemy.has_method("take_hit"):
 				enemy.take_hit(self, melee_damage)
-	elif sprite.frame == fire_frame:
-		# Muzzle positions are read off the flash in the art.
-		if sprite.animation == &"shoot_forward":
-			_shoot(Vector2(40.0 * facing, -50.0), Vector2(facing, 0.0))
-		elif sprite.animation == &"air_shoot_diag_down":
-			_shoot(Vector2(24.0 * facing, -22.0), Vector2(facing, 1.0).normalized())
+	elif sprite.frame == fire_frame and sprite.animation in SHOTS:
+		var shot: Array = SHOTS[sprite.animation]
+		var side := Vector2(facing, 1.0)
+		_shoot(shot[0] * side, (shot[1] * side).normalized())
 
 
 func _shoot(muzzle: Vector2, dir: Vector2) -> void:

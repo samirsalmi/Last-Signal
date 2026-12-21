@@ -5,8 +5,9 @@ extends Control
 
 @export var action: StringName = &"shoot"
 @export var label: String = "FIRE"
-## Centre and size, in screen pixels (the game draws at 640x360).
-@export var center: Vector2 = Vector2(575, 290)
+## Where the centre sits, measured from the screen's bottom-right corner, so the
+## button stays under the right thumb on wider phones.
+@export var from_corner: Vector2 = Vector2(62, 68)
 @export var radius: float = 36.0
 ## Touches a little outside the drawn circle still count.
 @export var slack: float = 10.0
@@ -16,6 +17,11 @@ var _touch_index: int = -1
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	get_viewport().size_changed.connect(queue_redraw)
+
+
+func _center() -> Vector2:
+	return get_viewport_rect().size - from_corner
 
 
 func _input(event: InputEvent) -> void:
@@ -43,7 +49,7 @@ func _notification(what: int) -> void:
 
 
 func _inside(screen_position: Vector2) -> bool:
-	return screen_position.distance_to(center) <= radius + slack
+	return screen_position.distance_to(_center()) <= radius + slack
 
 
 func _release() -> void:
@@ -54,6 +60,7 @@ func _release() -> void:
 
 func _draw() -> void:
 	var pressed := _touch_index != -1
+	var center := _center()
 	draw_circle(center, radius, Color(1, 1, 1, 0.3 if pressed else 0.14))
 	draw_arc(center, radius, 0.0, TAU, 40, Color(1, 1, 1, 0.45), 2.0)
 	var font := ThemeDB.fallback_font

@@ -27,7 +27,7 @@ mouse_filter = 2
 script = ExtResource("2_button")
 action = &"shoot"
 label = "FIRE"
-center = Vector2(578, 292)
+from_corner = Vector2(62, 68)
 radius = 38.0
 
 [node name="JumpButton" type="Control" parent="."]
@@ -41,5 +41,5 @@ mouse_filter = 2
 script = ExtResource("2_button")
 action = &"jump"
 label = "JUMP"
-center = Vector2(492, 318)
+from_corner = Vector2(148, 42)
 radius = 30.0
