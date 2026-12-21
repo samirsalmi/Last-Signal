@@ -1,0 +1,131 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/characters/crawler/sprites/idle/idle_00.png" id="1_idle_00"]
+[ext_resource type="Texture2D" path="res://assets/characters/crawler/sprites/idle/idle_01.png" id="2_idle_01"]
+[ext_resource type="Texture2D" path="res://assets/characters/crawler/sprites/idle/idle_02.png" id="3_idle_02"]
+[ext_resource type="Texture2D" path="res://assets/characters/crawler/sprites/idle/idle_03.png" id="4_idle_03"]
+[ext_resource type="Texture2D" path="res://assets/characters/crawler/sprites/walk/walk_00.png" id="5_walk_00"]
+[ext_resource type="Texture2D" path="res://assets/characters/crawler/sprites/walk/walk_01.png" id="6_walk_01"]
+[ext_resource type="Texture2D" path="res://assets/characters/crawler/sprites/walk/walk_02.png" id="7_walk_02"]
+[ext_resource type="Texture2D" path="res://assets/characters/crawler/sprites/walk/walk_03.png" id="8_walk_03"]
+[ext_resource type="Texture2D" path="res://assets/characters/crawler/sprites/walk/walk_04.png" id="9_walk_04"]
+[ext_resource type="Texture2D" path="res://assets/characters/crawler/sprites/walk/walk_05.png" id="10_walk_05"]
+[ext_resource type="Texture2D" path="res://assets/characters/crawler/sprites/shoot_forward/shoot_forward_00.png" id="11_shoot_forward_00"]
+[ext_resource type="Texture2D" path="res://assets/characters/crawler/sprites/shoot_forward/shoot_forward_01.png" id="12_shoot_forward_01"]
+[ext_resource type="Texture2D" path="res://assets/characters/crawler/sprites/shoot_forward/shoot_forward_02.png" id="13_shoot_forward_02"]
+[ext_resource type="Texture2D" path="res://assets/characters/crawler/sprites/shoot_diag_up/shoot_diag_up_00.png" id="14_shoot_diag_up_00"]
+[ext_resource type="Texture2D" path="res://assets/characters/crawler/sprites/shoot_diag_up/shoot_diag_up_01.png" id="15_shoot_diag_up_01"]
+[ext_resource type="Texture2D" path="res://assets/characters/crawler/sprites/shoot_diag_up/shoot_diag_up_02.png" id="16_shoot_diag_up_02"]
+[ext_resource type="Texture2D" path="res://assets/characters/crawler/sprites/hit/hit_00.png" id="17_hit_00"]
+[ext_resource type="Texture2D" path="res://assets/characters/crawler/sprites/hit/hit_01.png" id="18_hit_01"]
+[ext_resource type="Texture2D" path="res://assets/characters/crawler/sprites/death/death_00.png" id="19_death_00"]
+[ext_resource type="Texture2D" path="res://assets/characters/crawler/sprites/death/death_01.png" id="20_death_01"]
+[ext_resource type="Texture2D" path="res://assets/characters/crawler/sprites/death/death_02.png" id="21_death_02"]
+[ext_resource type="Texture2D" path="res://assets/characters/crawler/sprites/death/death_03.png" id="22_death_03"]
+[ext_resource type="Texture2D" path="res://assets/characters/crawler/sprites/death/death_04.png" id="23_death_04"]
+[ext_resource type="Texture2D" path="res://assets/characters/crawler/sprites/death/death_05.png" id="24_death_05"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_idle_00")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_idle_01")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_idle_02")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_idle_03")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_walk_00")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_walk_01")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_walk_02")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_walk_03")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_walk_04")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_walk_05")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_shoot_forward_00")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_shoot_forward_01")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_shoot_forward_02")
+}],
+"loop": false,
+"name": &"shoot_forward",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("14_shoot_diag_up_00")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_shoot_diag_up_01")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_shoot_diag_up_02")
+}],
+"loop": false,
+"name": &"shoot_diag_up",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("17_hit_00")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_hit_01")
+}],
+"loop": false,
+"name": &"hit",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("19_death_00")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_death_01")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_death_02")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_death_03")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_death_04")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_death_05")
+}],
+"loop": false,
+"name": &"death",
+"speed": 10.0
+}]

@@ -6,6 +6,11 @@ extends CharacterBody2D
 ## so animations can switch without the sprite jumping. Facing left is a
 ## horizontal flip.
 
+const BULLET_SCENE := preload("res://scenes/combat/bullet.tscn")
+
+## Physics layers (bit values): world 1, enemies 4.
+const SHOT_MASK := 1 | 4
+
 @export var run_speed: float = 100.0
 @export var jump_velocity: float = -340.0
 @export var gravity: float = 980.0
@@ -15,6 +20,13 @@ extends CharacterBody2D
 @export var peak_band: float = 110.0
 ## The melee frame where the wrench connects (0-based).
 @export var melee_impact_frame: int = 2
+## A wrench hit counts as this many bullets.
+@export var melee_damage: int = 2
+## The frame of a shooting animation where the bullet leaves the gun (0-based).
+@export var fire_frame: int = 1
+@export var bullet_speed: float = 320.0
+## After being hit, enemy shots pass through for this long.
+@export var invulnerable_time: float = 0.8
 
 var facing: int = 1
 
@@ -22,6 +34,7 @@ var facing: int = 1
 var _action: StringName = &""
 var _land_timer: float = 0.0
 var _was_on_floor: bool = true
+var _invulnerable: float = 0.0
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 ## Reach of the wrench, in front of Rafi. Mirrors with the facing.
@@ -35,6 +48,9 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	var on_floor := is_on_floor()
+	_invulnerable = maxf(_invulnerable - delta, 0.0)
+	# Blink while enemy shots can't land.
+	sprite.visible = _invulnerable <= 0.0 or int(_invulnerable * 20.0) % 2 == 0
 	if not on_floor:
 		velocity.y += gravity * delta
 
@@ -51,8 +67,8 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("shoot"):
 		_fire(on_floor)
 
-	# Plant the feet while firing or swinging on the ground (no separate upper body yet).
-	var busy_on_ground := on_floor and (_action == &"shoot_forward" or _action == &"melee")
+	# Plant the feet while firing, swinging or reeling on the ground (no separate upper body yet).
+	var busy_on_ground := on_floor and _action in [&"shoot_forward", &"melee", &"hit"]
 	velocity.x = 0.0 if busy_on_ground else direction * run_speed
 
 	move_and_slide()
@@ -89,7 +105,7 @@ func _update_animation(on_floor: bool, direction: float) -> void:
 ## Fire button: a quick wrench hit when an enemy is within reach in front,
 ## otherwise a shot. Melee never has its own button.
 func _fire(on_floor: bool) -> void:
-	if _action == &"melee":
+	if _action == &"melee" or _action == &"hit":
 		return
 	if on_floor and not _enemies_in_reach().is_empty():
 		_start_action(&"melee")
@@ -114,7 +130,31 @@ func _on_frame_changed() -> void:
 	if sprite.animation == &"melee" and sprite.frame == melee_impact_frame:
 		for enemy in _enemies_in_reach():
 			if enemy.has_method("take_hit"):
-				enemy.take_hit(self)
+				enemy.take_hit(self, melee_damage)
+	elif sprite.frame == fire_frame:
+		# Muzzle positions are read off the flash in the art.
+		if sprite.animation == &"shoot_forward":
+			_shoot(Vector2(40.0 * facing, -50.0), Vector2(facing, 0.0))
+		elif sprite.animation == &"air_shoot_diag_down":
+			_shoot(Vector2(24.0 * facing, -22.0), Vector2(facing, 1.0).normalized())
+
+
+func _shoot(muzzle: Vector2, dir: Vector2) -> void:
+	var shot: Bullet = BULLET_SCENE.instantiate() as Bullet
+	shot.shooter = self
+	shot.direction = dir
+	shot.speed = bullet_speed
+	shot.collision_mask = SHOT_MASK
+	shot.position = global_position + muzzle
+	get_parent().add_child(shot)
+
+
+## Enemy shots land here. Rafi reels for a moment; there are no lives yet.
+func take_hit(_from: Node = null, _damage: int = 1) -> void:
+	if _invulnerable > 0.0:
+		return
+	_invulnerable = invulnerable_time
+	_start_action(&"hit")
 
 
 func _start_action(anim: StringName) -> void:
