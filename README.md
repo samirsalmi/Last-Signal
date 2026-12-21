@@ -11,7 +11,7 @@ Rafi "Wrench", the junkyard mechanic, is drawn as small frame-by-frame pixel spr
 
 Controls:
 
-- **Desktop:** A/D or the left/right arrow keys to run, Space (or W) to jump, J (or X) to fire forward. In the air it shoots diagonally down. Next to an enemy, fire swings the wrench instead. Two Crawlers wait to the right.
+- **Desktop:** A/D or the left/right arrow keys to run, Space (or W) to jump, J (or X) to fire forward; hold it to keep firing. In the air it shoots diagonally down. Next to an enemy, fire swings the wrench instead. Crawlers come in small waves.
 - **Phone:** put your left thumb anywhere on the left half of the screen and slide it left or right to run. Jumping and firing have no touch buttons yet. On desktop, clicking and dragging on the left half does the same, because mouse clicks are treated as touches.
 
 The right half of the screen is left free for the planned aim-and-shoot thumb.
@@ -41,6 +41,7 @@ scenes/ui/touch_controls.tscn     Left-thumb run stick
 scripts/characters/rafi.gd        Running, jumping, firing and picking the animation
 scripts/combat/bullet.gd          Flies straight and hits the first thing it touches
 scripts/enemies/crawler.gd        Crawler: walk up, stop, shoot, get hit, die
+scripts/levels/crawler_waves.gd   Sends Crawlers in small groups, one group after another
 scripts/levels/test_level.gd      Draws the test ground
 scripts/ui/touch_move_stick.gd    Touch stick that presses move_left / move_right
 ```
@@ -65,7 +66,7 @@ The sheets came at slightly different scales, so each sheet was resized to match
 
 The controller in `rafi.gd` plays idle, run, the jump frames (by vertical speed) and the landing frame. The fire button shoots (`shoot_forward` on the ground, `air_shoot_diag_down` in the air), except when an enemy is within reach in front of Rafi on the ground: then he swings the wrench (`melee`) instead. Melee never has its own button. Reach is the `MeleeRange` area in front of him; anything in the `enemies` group inside it counts, and on the impact frame each one gets `take_hit()` if it has it. Firing or swinging on the ground plants Rafi's feet for those few frames, since there's no separate upper body yet. The other animations are in the SpriteFrames, ready to be wired up.
 
-Shots leave the gun on the flash frame of `shoot_forward` and `air_shoot_diag_down`. A wrench hit counts as two bullets. When an enemy shot lands, Rafi plays `hit` and blinks for 0.8 s, during which further shots pass through. There are no lives yet.
+Holding fire shoots every 0.14 s. Shots leave the gun on the flash frame of `shoot_forward` and `air_shoot_diag_down`. A jump can cut a ground shot short, so holding fire never pins Rafi down. A wrench hit counts as three bullets. Rafi runs at 130 px/s, and his animations play at 1.25x their listed speed (the sprite's `speed_scale`). He walks through enemies rather than bumping into them. When an enemy shot lands, Rafi plays `hit` and blinks for 0.8 s, during which further shots pass through. There are no lives yet.
 
 ### Replacing a frame
 
@@ -75,7 +76,7 @@ Godot creates a `.import` file next to each image (and `.uid` files next to scri
 
 ## The Crawler
 
-The first enemy, a small walking gun turret about half Rafi's height. Its frames were cut from `crawler_sheet.jpg` the same way as Rafi's and sit on a 70x40 canvas with the feet on row 38, centred on column 35. The art faces left; facing right is `flip_h`.
+The first enemy, a walking gun turret a little taller than Rafi (78 px to his 64), sized so its gun fires at the height of his belt and lower chest. Its frames were cut the same way as Rafi's, at a size where its pixels match his. The walk comes from `crawler_walk_v2.jpg` and everything else from `crawler_sheet.jpg`. Every frame sits on a 170x94 canvas with the feet on row 91, centred on column 85. The art faces left; facing right is `flip_h`.
 
 | Animation | Frames | Speed (fps) | Loops |
 |---|---|---|---|
@@ -85,9 +86,9 @@ The first enemy, a small walking gun turret about half Rafi's height. Its frames
 | `hit` | 2 | 12 | no |
 | `death` | 6, ending in a smoking wreck | 10 | no |
 
-`crawler.gd` walks toward Rafi (the node in the `player` group) and stops 140 px away. From there it fires every 1.2 s: straight ahead at knee height, which Rafi can jump over, or diagonally up when he is in the air above and in front of it. It has 4 health: a bullet takes 1, the wrench takes 2. When it dies it leaves the `enemies` group, stops blocking, plays the death frames, keeps the wreck for 1 s and fades out.
+Like Rafi's, these play at 1.25x. `crawler.gd` walks toward Rafi (the node in the `player` group) and stops about 160 to 200 px away. From there it fires every 1.6 to 2.1 s, much slower than Rafi: straight ahead at his torso, which he can jump over, or diagonally up when he is in the air above and in front of it. It has 6 health: a bullet takes 1, the wrench takes 3. When it dies it leaves the `enemies` group, plays the death frames, keeps the wreck for 1 s and fades out. Its collision box is its real body, and Rafi's shots hit it there.
 
-Rafi's gun fires at chest height, above a Crawler's head. Until Rafi has a crouching shot, the Crawler's `Hurtbox` area reaches up to his gun line so that his shots count. The body that Rafi bumps into and can stand on is only the Crawler's real size.
+`crawler_waves.gd` (the `CrawlerWaves` node in the test level) sends groups of 2, 3, 2 and 4 Crawlers, then starts over. Each group walks in from just off screen, usually ahead of Rafi and every third one from behind. The next group comes 1.2 s after the last Crawler of the previous group is gone. Each Crawler further back in a group stops a bit further away, so a group lines up.
 
 ## The old cutout rig
 

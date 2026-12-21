@@ -1,13 +1,10 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://scripts/enemies/crawler.gd" id="1_crawler"]
 [ext_resource type="SpriteFrames" path="res://assets/characters/crawler/sprites/crawler_frames.tres" id="2_frames"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
-size = Vector2(36, 24)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurt"]
-size = Vector2(32, 56)
+size = Vector2(72, 76)
 
 [node name="Crawler" type="CharacterBody2D" groups=["enemies"]]
 collision_layer = 4
@@ -15,21 +12,13 @@ collision_mask = 1
 script = ExtResource("1_crawler")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, -12)
+position = Vector2(0, -38)
 shape = SubResource("RectangleShape2D_body")
-
-[node name="Hurtbox" type="Area2D" parent="."]
-collision_layer = 4
-collision_mask = 0
-monitoring = false
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
-position = Vector2(0, -28)
-shape = SubResource("RectangleShape2D_hurt")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 texture_filter = 1
 sprite_frames = ExtResource("2_frames")
 animation = &"idle"
 autoplay = "idle"
-offset = Vector2(0, -18)
+speed_scale = 1.25
+offset = Vector2(0, -44)

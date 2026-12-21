@@ -1,51 +1,57 @@
 class_name Crawler
 extends CharacterBody2D
-## The Crawler: a small walking gun turret. It walks toward Rafi, stops at
+## The Crawler: a walking gun turret, a little taller than Rafi. It walks toward Rafi, stops at
 ## shooting distance and fires on a steady beat. When Rafi is in the air above
 ## and in front of it, it tilts its gun up and fires diagonally instead.
 ##
 ## The art faces left; facing right is a horizontal flip. Every frame shares a
-## 70x40 canvas with the feet at the node's origin.
+## 170x94 canvas with the feet at the node's origin. Its gun fires at the height
+## of Rafi's torso. Crawlers are slower shots than Rafi; they win by numbers.
 
 const BULLET_SCENE := preload("res://scenes/combat/bullet.tscn")
 
 ## Physics layers (bit values): world 1, player 2.
 const SHOT_MASK := 1 | 2
 
-@export var walk_speed: float = 34.0
+@export var walk_speed: float = 46.0
 @export var gravity: float = 980.0
-## It stops walking once Rafi is this close (px, horizontally).
-@export var shoot_range: float = 140.0
-## It only starts walking when Rafi is this far, so it doesn't jitter at the edge.
-@export var chase_range: float = 160.0
-## Seconds between shots.
-@export var fire_interval: float = 1.2
-@export var max_health: int = 4
-@export var bullet_speed: float = 150.0
+## It stops walking once Rafi is this close (px, horizontally). Each Crawler
+## adds a random amount (range_spread) so a group spreads out.
+@export var shoot_range: float = 160.0
+@export var range_spread: float = 40.0
+## Seconds between shots, plus up to fire_jitter so a group doesn't fire as one.
+@export var fire_interval: float = 1.6
+@export var fire_jitter: float = 0.5
+@export var max_health: int = 6
+@export var bullet_speed: float = 170.0
 ## How long the wreck stays after the death animation, then it fades.
 @export var wreck_time: float = 1.0
 ## The shot frame of shoot_forward and shoot_diag_up (0-based).
 @export var fire_frame: int = 1
 ## Rafi counts as "above" when his feet are at least this much higher.
-@export var above_margin: float = 24.0
+@export var above_margin: float = 40.0
 
 ## -1 left, 1 right.
 var facing: int = -1
-var health: int = 4
+var health: int = 6
 
 ## A one-shot animation that has the stage until it finishes ("" when none).
 var _action: StringName = &""
 var _fire_timer: float = 0.6
 var _dead: bool = false
 var _chasing: bool = true
+## It only starts walking again when Rafi gets this far, so it doesn't jitter at the edge.
+var _chase_range: float = 150.0
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var body_shape: CollisionShape2D = $CollisionShape2D
-@onready var hurtbox: Area2D = $Hurtbox
 
 
 func _ready() -> void:
 	health = max_health
+	shoot_range += randf() * range_spread
+	_chase_range = shoot_range + 20.0
+	_fire_timer = randf_range(0.3, 0.8 + fire_jitter)
 	sprite.animation_finished.connect(_on_animation_finished)
 	sprite.frame_changed.connect(_on_frame_changed)
 	_face(facing)
@@ -63,7 +69,7 @@ func _physics_process(delta: float) -> void:
 			_face(1 if dx > 0.0 else -1)
 
 		var distance := absf(dx)
-		if distance > chase_range:
+		if distance > _chase_range:
 			_chasing = true
 		elif distance <= shoot_range:
 			_chasing = false
@@ -73,7 +79,7 @@ func _physics_process(delta: float) -> void:
 		elif not _chasing:
 			_fire_timer -= delta
 			if _fire_timer <= 0.0 and _action == &"":
-				_fire_timer = fire_interval
+				_fire_timer = fire_interval + randf() * fire_jitter
 				_start_action(&"shoot_diag_up" if _target_above(target) else &"shoot_forward")
 
 	move_and_slide()
@@ -107,9 +113,9 @@ func _on_frame_changed() -> void:
 	if sprite.frame != fire_frame:
 		return
 	if sprite.animation == &"shoot_forward":
-		_shoot(Vector2(26.0 * facing, -14.0), Vector2(facing, 0.0))
+		_shoot(Vector2(56.0 * facing, -33.0), Vector2(facing, 0.0))
 	elif sprite.animation == &"shoot_diag_up":
-		_shoot(Vector2(24.0 * facing, -33.0), Vector2(facing, -1.0).normalized())
+		_shoot(Vector2(50.0 * facing, -74.0), Vector2(facing, -1.0).normalized())
 
 
 func _shoot(muzzle: Vector2, dir: Vector2) -> void:
@@ -119,13 +125,13 @@ func _shoot(muzzle: Vector2, dir: Vector2) -> void:
 	shot.speed = bullet_speed
 	shot.collision_mask = SHOT_MASK
 	shot.color = Color(1.0, 0.45, 0.2)
-	shot.length = 5.0
-	shot.thickness = 3.0
+	shot.length = 8.0
+	shot.thickness = 4.0
 	shot.position = global_position + muzzle
 	get_parent().add_child(shot)
 
 
-## Rafi's bullets (1) and wrench (2) both land here.
+## Rafi's bullets (1 each) and wrench (3) both land here.
 func take_hit(_from: Node = null, damage: int = 1) -> void:
 	if _dead:
 		return
@@ -141,7 +147,6 @@ func _die() -> void:
 	_action = &"death"
 	remove_from_group("enemies")
 	body_shape.set_deferred("disabled", true)
-	hurtbox.set_deferred("monitorable", false)
 	_play(&"death", true)
 
 

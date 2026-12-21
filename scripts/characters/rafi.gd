@@ -11,9 +11,9 @@ const BULLET_SCENE := preload("res://scenes/combat/bullet.tscn")
 ## Physics layers (bit values): world 1, enemies 4.
 const SHOT_MASK := 1 | 4
 
-@export var run_speed: float = 100.0
-@export var jump_velocity: float = -340.0
-@export var gravity: float = 980.0
+@export var run_speed: float = 130.0
+@export var jump_velocity: float = -380.0
+@export var gravity: float = 1150.0
 ## How long the landing frame shows after touching down.
 @export var land_time: float = 0.1
 ## Vertical speed (px/s) under which the jump counts as at its peak.
@@ -21,10 +21,12 @@ const SHOT_MASK := 1 | 4
 ## The melee frame where the wrench connects (0-based).
 @export var melee_impact_frame: int = 2
 ## A wrench hit counts as this many bullets.
-@export var melee_damage: int = 2
+@export var melee_damage: int = 3
 ## The frame of a shooting animation where the bullet leaves the gun (0-based).
 @export var fire_frame: int = 1
-@export var bullet_speed: float = 320.0
+@export var bullet_speed: float = 420.0
+## Seconds between shots while fire is held.
+@export var fire_interval: float = 0.14
 ## After being hit, enemy shots pass through for this long.
 @export var invulnerable_time: float = 0.8
 
@@ -35,6 +37,7 @@ var _action: StringName = &""
 var _land_timer: float = 0.0
 var _was_on_floor: bool = true
 var _invulnerable: float = 0.0
+var _fire_cooldown: float = 0.0
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 ## Reach of the wrench, in front of Rafi. Mirrors with the facing.
@@ -49,6 +52,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	var on_floor := is_on_floor()
 	_invulnerable = maxf(_invulnerable - delta, 0.0)
+	_fire_cooldown = maxf(_fire_cooldown - delta, 0.0)
 	# Blink while enemy shots can't land.
 	sprite.visible = _invulnerable <= 0.0 or int(_invulnerable * 20.0) % 2 == 0
 	if not on_floor:
@@ -60,11 +64,15 @@ func _physics_process(delta: float) -> void:
 		sprite.flip_h = facing < 0
 		melee_range.scale.x = facing
 
-	if Input.is_action_just_pressed("jump") and on_floor and _action == &"":
+	# A jump can cut a ground shot short, so holding fire never pins Rafi down.
+	var can_jump := _action == &"" or _action == &"shoot_forward"
+	if Input.is_action_just_pressed("jump") and on_floor and can_jump:
 		velocity.y = jump_velocity
+		_action = &""
 		_play(&"jump_rise", true)
 
-	if Input.is_action_just_pressed("shoot"):
+	# Holding fire keeps shooting.
+	if Input.is_action_pressed("shoot") and _fire_cooldown <= 0.0:
 		_fire(on_floor)
 
 	# Plant the feet while firing, swinging or reeling on the ground (no separate upper body yet).
@@ -107,6 +115,7 @@ func _update_animation(on_floor: bool, direction: float) -> void:
 func _fire(on_floor: bool) -> void:
 	if _action == &"melee" or _action == &"hit":
 		return
+	_fire_cooldown = fire_interval
 	if on_floor and not _enemies_in_reach().is_empty():
 		_start_action(&"melee")
 	elif on_floor:
