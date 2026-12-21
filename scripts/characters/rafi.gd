@@ -16,6 +16,13 @@ const SHOTS := {
 	&"air_shoot_diag_down": [Vector2(24.0, -22.0), Vector2(1.0, 1.0)],
 	&"air_shoot_down": [Vector2(14.0, -6.0), Vector2(0.0, 1.0)],
 }
+## Running while firing: these loop in step with the run, and fire on every
+## other frame (the ones with a muzzle flash). Muzzle and direction as above.
+const RUN_SHOTS := {
+	&"run_shoot_forward": [Vector2(28.0, -48.0), Vector2(1.0, 0.0)],
+	&"run_shoot_diag_up": [Vector2(23.0, -61.0), Vector2(1.0, -1.0)],
+	&"run_shoot_diag_down": [Vector2(18.0, -24.0), Vector2(1.0, 0.55)],
+}
 ## Ground shots that plant Rafi's feet while they play.
 const PLANTED := [&"shoot_forward", &"shoot_diag_up", &"shoot_up", &"melee", &"hit"]
 
@@ -126,9 +133,33 @@ func _update_animation(on_floor: bool, direction: float) -> void:
 	elif _land_timer > 0.0:
 		_play(&"jump_land")
 	elif not is_zero_approx(direction):
-		_play(&"run")
+		_play_run(_run_shot() if Input.is_action_pressed("shoot") else &"run")
 	else:
 		_play(&"idle")
+
+
+## Which run-and-shoot row matches the aim: diagonally up (also for straight
+## up, since there is no running pose for it), diagonally down, or ahead.
+func _run_shot() -> StringName:
+	var aim := Input.get_axis("aim_up", "aim_down")
+	if aim < -0.5:
+		return &"run_shoot_diag_up"
+	if aim > 0.5:
+		return &"run_shoot_diag_down"
+	return &"run_shoot_forward"
+
+
+## Switches between the run and the run-and-shoot rows without the legs
+## skipping: they share the same 8-step stride.
+func _play_run(anim: StringName) -> void:
+	if sprite.animation == anim:
+		return
+	var in_stride := sprite.animation == &"run" or sprite.animation in RUN_SHOTS
+	var frame := sprite.frame
+	var progress := sprite.frame_progress
+	sprite.play(anim)
+	if in_stride:
+		sprite.set_frame_and_progress(frame, progress)
 
 
 ## Fire button: a quick wrench hit when an enemy is within reach in front,
@@ -140,9 +171,9 @@ func _update_animation(on_floor: bool, direction: float) -> void:
 ## while running) and down aims down in the air; otherwise the shot goes ahead
 ## on the ground and diagonally down in the air.
 ##
-## Standing still, Rafi plays the matching shooting frames. Running, he keeps
-## running and the shot simply leaves the gun (there are no run-and-shoot
-## frames yet).
+## Standing still, Rafi plays the matching shooting frames. Running on the
+## ground, the run-and-shoot frames take over and fire on their muzzle-flash
+## frames (see _update_animation), so here only the wrench can cut in.
 func _fire(on_floor: bool, moving: bool) -> void:
 	if _action == &"melee" or _action == &"hit":
 		return
@@ -150,6 +181,8 @@ func _fire(on_floor: bool, moving: bool) -> void:
 	var shot := _pick_shot(on_floor, moving)
 	if shot == &"melee":
 		_start_action(&"melee")
+	elif on_floor and moving:
+		return
 	elif (on_floor and not moving) or String(shot).begins_with("air_"):
 		_start_action(shot)
 	else:
@@ -197,6 +230,11 @@ func _on_frame_changed() -> void:
 				enemy.take_hit(self, melee_damage)
 	elif sprite.frame == fire_frame and sprite.animation in SHOTS:
 		_shoot_now(sprite.animation)
+	elif sprite.animation in RUN_SHOTS and sprite.frame % 2 == 0:
+		if Input.is_action_pressed("shoot"):
+			var run_shot: Array = RUN_SHOTS[sprite.animation]
+			var side := Vector2(facing, 1.0)
+			_shoot(run_shot[0] * side, (run_shot[1] * side).normalized())
 
 
 ## Sends one shot of the given kind from the gun, the way Rafi faces.

@@ -62,11 +62,11 @@ Done:
 - [x] A greybox Level 1: a street with a sewer hole, a building with a roof, front wall and ceiling, an end wall and an exit
 - [x] Waves that start as Rafi moves forward, from every direction, including a far background layer
 - [x] A checkpoint barricade that Rafi breaks by shooting or with the wrench
+- [x] Run-and-shoot frames (ahead, diagonally up, diagonally down at the hip)
 - [x] Twin-stick touch controls (left stick moves and jumps, right stick aims in 8 directions and fires full auto) and a web build to play on a phone
 
 Next:
 
-- [ ] Run-and-shoot frames for Rafi (running while firing ahead, diagonally and up)
 - [ ] Touch controls tuned for phones (button sizes and places, aiming)
 - [ ] Health, lives and game over
 - [ ] Weapon drops, pickups and scrap

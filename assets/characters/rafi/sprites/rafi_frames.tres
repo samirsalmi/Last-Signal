@@ -44,6 +44,30 @@
 [ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/death/death_03.png" id="42_death_03"]
 [ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/death/death_04.png" id="43_death_04"]
 [ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/death/death_05.png" id="44_death_05"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_forward/run_shoot_forward_00.png" id="45_run_shoot_forward_00"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_forward/run_shoot_forward_01.png" id="46_run_shoot_forward_01"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_forward/run_shoot_forward_02.png" id="47_run_shoot_forward_02"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_forward/run_shoot_forward_03.png" id="48_run_shoot_forward_03"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_forward/run_shoot_forward_04.png" id="49_run_shoot_forward_04"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_forward/run_shoot_forward_05.png" id="50_run_shoot_forward_05"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_forward/run_shoot_forward_06.png" id="51_run_shoot_forward_06"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_forward/run_shoot_forward_07.png" id="52_run_shoot_forward_07"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_diag_up/run_shoot_diag_up_00.png" id="53_run_shoot_diag_up_00"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_diag_up/run_shoot_diag_up_01.png" id="54_run_shoot_diag_up_01"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_diag_up/run_shoot_diag_up_02.png" id="55_run_shoot_diag_up_02"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_diag_up/run_shoot_diag_up_03.png" id="56_run_shoot_diag_up_03"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_diag_up/run_shoot_diag_up_04.png" id="57_run_shoot_diag_up_04"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_diag_up/run_shoot_diag_up_05.png" id="58_run_shoot_diag_up_05"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_diag_up/run_shoot_diag_up_06.png" id="59_run_shoot_diag_up_06"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_diag_up/run_shoot_diag_up_07.png" id="60_run_shoot_diag_up_07"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_diag_down/run_shoot_diag_down_00.png" id="61_run_shoot_diag_down_00"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_diag_down/run_shoot_diag_down_01.png" id="62_run_shoot_diag_down_01"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_diag_down/run_shoot_diag_down_02.png" id="63_run_shoot_diag_down_02"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_diag_down/run_shoot_diag_down_03.png" id="64_run_shoot_diag_down_03"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_diag_down/run_shoot_diag_down_04.png" id="65_run_shoot_diag_down_04"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_diag_down/run_shoot_diag_down_05.png" id="66_run_shoot_diag_down_05"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_diag_down/run_shoot_diag_down_06.png" id="67_run_shoot_diag_down_06"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_diag_down/run_shoot_diag_down_07.png" id="68_run_shoot_diag_down_07"]
 
 [resource]
 animations = [{
@@ -248,4 +272,91 @@ animations = [{
 "loop": false,
 "name": &"death",
 "speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("45_run_shoot_forward_00")
+}, {
+"duration": 1.0,
+"texture": ExtResource("46_run_shoot_forward_01")
+}, {
+"duration": 1.0,
+"texture": ExtResource("47_run_shoot_forward_02")
+}, {
+"duration": 1.0,
+"texture": ExtResource("48_run_shoot_forward_03")
+}, {
+"duration": 1.0,
+"texture": ExtResource("49_run_shoot_forward_04")
+}, {
+"duration": 1.0,
+"texture": ExtResource("50_run_shoot_forward_05")
+}, {
+"duration": 1.0,
+"texture": ExtResource("51_run_shoot_forward_06")
+}, {
+"duration": 1.0,
+"texture": ExtResource("52_run_shoot_forward_07")
+}],
+"loop": true,
+"name": &"run_shoot_forward",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("53_run_shoot_diag_up_00")
+}, {
+"duration": 1.0,
+"texture": ExtResource("54_run_shoot_diag_up_01")
+}, {
+"duration": 1.0,
+"texture": ExtResource("55_run_shoot_diag_up_02")
+}, {
+"duration": 1.0,
+"texture": ExtResource("56_run_shoot_diag_up_03")
+}, {
+"duration": 1.0,
+"texture": ExtResource("57_run_shoot_diag_up_04")
+}, {
+"duration": 1.0,
+"texture": ExtResource("58_run_shoot_diag_up_05")
+}, {
+"duration": 1.0,
+"texture": ExtResource("59_run_shoot_diag_up_06")
+}, {
+"duration": 1.0,
+"texture": ExtResource("60_run_shoot_diag_up_07")
+}],
+"loop": true,
+"name": &"run_shoot_diag_up",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("61_run_shoot_diag_down_00")
+}, {
+"duration": 1.0,
+"texture": ExtResource("62_run_shoot_diag_down_01")
+}, {
+"duration": 1.0,
+"texture": ExtResource("63_run_shoot_diag_down_02")
+}, {
+"duration": 1.0,
+"texture": ExtResource("64_run_shoot_diag_down_03")
+}, {
+"duration": 1.0,
+"texture": ExtResource("65_run_shoot_diag_down_04")
+}, {
+"duration": 1.0,
+"texture": ExtResource("66_run_shoot_diag_down_05")
+}, {
+"duration": 1.0,
+"texture": ExtResource("67_run_shoot_diag_down_06")
+}, {
+"duration": 1.0,
+"texture": ExtResource("68_run_shoot_diag_down_07")
+}],
+"loop": true,
+"name": &"run_shoot_diag_down",
+"speed": 12.0
 }]
