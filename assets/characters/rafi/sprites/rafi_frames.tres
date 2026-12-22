@@ -4,114 +4,183 @@
 [ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/idle/idle_01.png" id="2_idle_01"]
 [ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/idle/idle_02.png" id="3_idle_02"]
 [ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/idle/idle_03.png" id="4_idle_03"]
-[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run/run_00.png" id="5_run_00"]
-[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run/run_01.png" id="6_run_01"]
-[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run/run_02.png" id="7_run_02"]
-[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run/run_03.png" id="8_run_03"]
-[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run/run_04.png" id="9_run_04"]
-[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run/run_05.png" id="10_run_05"]
-[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run/run_06.png" id="11_run_06"]
-[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run/run_07.png" id="12_run_07"]
-[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/shoot_forward/shoot_forward_00.png" id="13_shoot_forward_00"]
-[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/shoot_forward/shoot_forward_01.png" id="14_shoot_forward_01"]
-[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/shoot_forward/shoot_forward_02.png" id="15_shoot_forward_02"]
-[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/shoot_diag_up/shoot_diag_up_00.png" id="16_shoot_diag_up_00"]
-[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/shoot_diag_up/shoot_diag_up_01.png" id="17_shoot_diag_up_01"]
-[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/shoot_diag_up/shoot_diag_up_02.png" id="18_shoot_diag_up_02"]
-[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/shoot_up/shoot_up_00.png" id="19_shoot_up_00"]
-[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/shoot_up/shoot_up_01.png" id="20_shoot_up_01"]
-[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/shoot_up/shoot_up_02.png" id="21_shoot_up_02"]
-[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/jump_rise/jump_rise_00.png" id="22_jump_rise_00"]
-[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/jump_rise/jump_rise_01.png" id="23_jump_rise_01"]
-[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/jump_peak/jump_peak_00.png" id="24_jump_peak_00"]
-[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/jump_fall/jump_fall_00.png" id="25_jump_fall_00"]
-[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/jump_land/jump_land_00.png" id="26_jump_land_00"]
-[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/air_shoot_diag_down/air_shoot_diag_down_00.png" id="27_air_shoot_diag_down_00"]
-[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/air_shoot_diag_down/air_shoot_diag_down_01.png" id="28_air_shoot_diag_down_01"]
-[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/air_shoot_diag_down/air_shoot_diag_down_02.png" id="29_air_shoot_diag_down_02"]
-[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/air_shoot_down/air_shoot_down_00.png" id="30_air_shoot_down_00"]
-[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/air_shoot_down/air_shoot_down_01.png" id="31_air_shoot_down_01"]
-[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/air_shoot_down/air_shoot_down_02.png" id="32_air_shoot_down_02"]
-[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/melee/melee_00.png" id="33_melee_00"]
-[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/melee/melee_01.png" id="34_melee_01"]
-[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/melee/melee_02.png" id="35_melee_02"]
-[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/melee/melee_03.png" id="36_melee_03"]
-[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/hit/hit_00.png" id="37_hit_00"]
-[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/hit/hit_01.png" id="38_hit_01"]
-[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/death/death_00.png" id="39_death_00"]
-[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/death/death_01.png" id="40_death_01"]
-[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/death/death_02.png" id="41_death_02"]
-[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/death/death_03.png" id="42_death_03"]
-[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/death/death_04.png" id="43_death_04"]
-[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/death/death_05.png" id="44_death_05"]
-[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_forward/run_shoot_forward_00.png" id="45_run_shoot_forward_00"]
-[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_forward/run_shoot_forward_01.png" id="46_run_shoot_forward_01"]
-[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_forward/run_shoot_forward_02.png" id="47_run_shoot_forward_02"]
-[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_forward/run_shoot_forward_03.png" id="48_run_shoot_forward_03"]
-[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_forward/run_shoot_forward_04.png" id="49_run_shoot_forward_04"]
-[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_forward/run_shoot_forward_05.png" id="50_run_shoot_forward_05"]
-[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_forward/run_shoot_forward_06.png" id="51_run_shoot_forward_06"]
-[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_forward/run_shoot_forward_07.png" id="52_run_shoot_forward_07"]
-[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_diag_up/run_shoot_diag_up_00.png" id="53_run_shoot_diag_up_00"]
-[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_diag_up/run_shoot_diag_up_01.png" id="54_run_shoot_diag_up_01"]
-[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_diag_up/run_shoot_diag_up_02.png" id="55_run_shoot_diag_up_02"]
-[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_diag_up/run_shoot_diag_up_03.png" id="56_run_shoot_diag_up_03"]
-[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_diag_up/run_shoot_diag_up_04.png" id="57_run_shoot_diag_up_04"]
-[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_diag_up/run_shoot_diag_up_05.png" id="58_run_shoot_diag_up_05"]
-[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_diag_up/run_shoot_diag_up_06.png" id="59_run_shoot_diag_up_06"]
-[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_diag_up/run_shoot_diag_up_07.png" id="60_run_shoot_diag_up_07"]
-[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_diag_down/run_shoot_diag_down_00.png" id="61_run_shoot_diag_down_00"]
-[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_diag_down/run_shoot_diag_down_01.png" id="62_run_shoot_diag_down_01"]
-[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_diag_down/run_shoot_diag_down_02.png" id="63_run_shoot_diag_down_02"]
-[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_diag_down/run_shoot_diag_down_03.png" id="64_run_shoot_diag_down_03"]
-[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_diag_down/run_shoot_diag_down_04.png" id="65_run_shoot_diag_down_04"]
-[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_diag_down/run_shoot_diag_down_05.png" id="66_run_shoot_diag_down_05"]
-[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_diag_down/run_shoot_diag_down_06.png" id="67_run_shoot_diag_down_06"]
-[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_diag_down/run_shoot_diag_down_07.png" id="68_run_shoot_diag_down_07"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/idle/idle_04.png" id="5_idle_04"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/idle/idle_05.png" id="6_idle_05"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/idle/idle_06.png" id="7_idle_06"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/idle/idle_07.png" id="8_idle_07"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run/run_00.png" id="9_run_00"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run/run_01.png" id="10_run_01"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run/run_02.png" id="11_run_02"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run/run_03.png" id="12_run_03"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run/run_04.png" id="13_run_04"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run/run_05.png" id="14_run_05"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run/run_06.png" id="15_run_06"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run/run_07.png" id="16_run_07"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_forward/run_shoot_forward_00.png" id="17_run_shoot_forward_00"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_forward/run_shoot_forward_01.png" id="18_run_shoot_forward_01"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_forward/run_shoot_forward_02.png" id="19_run_shoot_forward_02"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_forward/run_shoot_forward_03.png" id="20_run_shoot_forward_03"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_forward/run_shoot_forward_04.png" id="21_run_shoot_forward_04"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_forward/run_shoot_forward_05.png" id="22_run_shoot_forward_05"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_forward/run_shoot_forward_06.png" id="23_run_shoot_forward_06"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_forward/run_shoot_forward_07.png" id="24_run_shoot_forward_07"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_diag_up/run_shoot_diag_up_00.png" id="25_run_shoot_diag_up_00"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_diag_up/run_shoot_diag_up_01.png" id="26_run_shoot_diag_up_01"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_diag_up/run_shoot_diag_up_02.png" id="27_run_shoot_diag_up_02"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_diag_up/run_shoot_diag_up_03.png" id="28_run_shoot_diag_up_03"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_diag_up/run_shoot_diag_up_04.png" id="29_run_shoot_diag_up_04"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_diag_up/run_shoot_diag_up_05.png" id="30_run_shoot_diag_up_05"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_diag_up/run_shoot_diag_up_06.png" id="31_run_shoot_diag_up_06"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_diag_up/run_shoot_diag_up_07.png" id="32_run_shoot_diag_up_07"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_up/run_shoot_up_00.png" id="33_run_shoot_up_00"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_up/run_shoot_up_01.png" id="34_run_shoot_up_01"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_up/run_shoot_up_02.png" id="35_run_shoot_up_02"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_up/run_shoot_up_03.png" id="36_run_shoot_up_03"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_up/run_shoot_up_04.png" id="37_run_shoot_up_04"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_up/run_shoot_up_05.png" id="38_run_shoot_up_05"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_up/run_shoot_up_06.png" id="39_run_shoot_up_06"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_up/run_shoot_up_07.png" id="40_run_shoot_up_07"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_diag_down/run_shoot_diag_down_00.png" id="41_run_shoot_diag_down_00"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_diag_down/run_shoot_diag_down_01.png" id="42_run_shoot_diag_down_01"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_diag_down/run_shoot_diag_down_02.png" id="43_run_shoot_diag_down_02"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_diag_down/run_shoot_diag_down_03.png" id="44_run_shoot_diag_down_03"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_diag_down/run_shoot_diag_down_04.png" id="45_run_shoot_diag_down_04"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_diag_down/run_shoot_diag_down_05.png" id="46_run_shoot_diag_down_05"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_diag_down/run_shoot_diag_down_06.png" id="47_run_shoot_diag_down_06"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/run_shoot_diag_down/run_shoot_diag_down_07.png" id="48_run_shoot_diag_down_07"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/shoot_forward/shoot_forward_00.png" id="49_shoot_forward_00"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/shoot_forward/shoot_forward_01.png" id="50_shoot_forward_01"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/shoot_forward/shoot_forward_02.png" id="51_shoot_forward_02"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/shoot_forward/shoot_forward_03.png" id="52_shoot_forward_03"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/shoot_diag_up/shoot_diag_up_00.png" id="53_shoot_diag_up_00"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/shoot_diag_up/shoot_diag_up_01.png" id="54_shoot_diag_up_01"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/shoot_diag_up/shoot_diag_up_02.png" id="55_shoot_diag_up_02"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/shoot_up/shoot_up_00.png" id="56_shoot_up_00"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/shoot_up/shoot_up_01.png" id="57_shoot_up_01"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/shoot_up/shoot_up_02.png" id="58_shoot_up_02"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/shoot_up/shoot_up_03.png" id="59_shoot_up_03"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/jump_rise/jump_rise_00.png" id="60_jump_rise_00"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/jump_rise/jump_rise_01.png" id="61_jump_rise_01"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/jump_rise/jump_rise_02.png" id="62_jump_rise_02"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/jump_rise/jump_rise_03.png" id="63_jump_rise_03"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/jump_peak/jump_peak_00.png" id="64_jump_peak_00"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/jump_peak/jump_peak_01.png" id="65_jump_peak_01"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/jump_fall/jump_fall_00.png" id="66_jump_fall_00"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/jump_fall/jump_fall_01.png" id="67_jump_fall_01"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/jump_fall/jump_fall_02.png" id="68_jump_fall_02"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/jump_land/jump_land_00.png" id="69_jump_land_00"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/jump_land/jump_land_01.png" id="70_jump_land_01"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/air_shoot_diag_down/air_shoot_diag_down_00.png" id="71_air_shoot_diag_down_00"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/air_shoot_diag_down/air_shoot_diag_down_01.png" id="72_air_shoot_diag_down_01"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/air_shoot_diag_down/air_shoot_diag_down_02.png" id="73_air_shoot_diag_down_02"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/air_shoot_diag_down/air_shoot_diag_down_03.png" id="74_air_shoot_diag_down_03"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/air_shoot_down/air_shoot_down_00.png" id="75_air_shoot_down_00"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/air_shoot_down/air_shoot_down_01.png" id="76_air_shoot_down_01"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/air_shoot_down/air_shoot_down_02.png" id="77_air_shoot_down_02"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/air_shoot_down/air_shoot_down_03.png" id="78_air_shoot_down_03"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/melee/melee_00.png" id="79_melee_00"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/melee/melee_01.png" id="80_melee_01"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/melee/melee_02.png" id="81_melee_02"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/melee/melee_03.png" id="82_melee_03"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/melee/melee_04.png" id="83_melee_04"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/melee/melee_05.png" id="84_melee_05"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/hit/hit_00.png" id="85_hit_00"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/hit/hit_01.png" id="86_hit_01"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/hit/hit_02.png" id="87_hit_02"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/death/death_00.png" id="88_death_00"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/death/death_01.png" id="89_death_01"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/death/death_02.png" id="90_death_02"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/death/death_03.png" id="91_death_03"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/death/death_04.png" id="92_death_04"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/death/death_05.png" id="93_death_05"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/death/death_06.png" id="94_death_06"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/death/death_07.png" id="95_death_07"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/go_prone/go_prone_00.png" id="96_go_prone_00"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/go_prone/go_prone_01.png" id="97_go_prone_01"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/go_prone/go_prone_02.png" id="98_go_prone_02"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/go_prone/go_prone_03.png" id="99_go_prone_03"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/prone_crawl/prone_crawl_00.png" id="100_prone_crawl_00"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/prone_crawl/prone_crawl_01.png" id="101_prone_crawl_01"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/prone_crawl/prone_crawl_02.png" id="102_prone_crawl_02"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/prone_crawl/prone_crawl_03.png" id="103_prone_crawl_03"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/prone_shoot/prone_shoot_00.png" id="104_prone_shoot_00"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/prone_shoot/prone_shoot_01.png" id="105_prone_shoot_01"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/prone_shoot/prone_shoot_02.png" id="106_prone_shoot_02"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/prone_shoot/prone_shoot_03.png" id="107_prone_shoot_03"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/get_up/get_up_00.png" id="108_get_up_00"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/get_up/get_up_01.png" id="109_get_up_01"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/get_up/get_up_02.png" id="110_get_up_02"]
+[ext_resource type="Texture2D" path="res://assets/characters/rafi/sprites/get_up/get_up_03.png" id="111_get_up_03"]
 
 [resource]
 animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_idle_00")
-}, {
+},
+{
 "duration": 1.0,
 "texture": ExtResource("2_idle_01")
-}, {
+},
+{
 "duration": 1.0,
 "texture": ExtResource("3_idle_02")
-}, {
+},
+{
 "duration": 1.0,
 "texture": ExtResource("4_idle_03")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("5_idle_04")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("6_idle_05")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("7_idle_06")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("8_idle_07")
 }],
 "loop": true,
 "name": &"idle",
-"speed": 6.0
+"speed": 8.0
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("5_run_00")
-}, {
+"texture": ExtResource("9_run_00")
+},
+{
 "duration": 1.0,
-"texture": ExtResource("6_run_01")
-}, {
+"texture": ExtResource("10_run_01")
+},
+{
 "duration": 1.0,
-"texture": ExtResource("7_run_02")
-}, {
+"texture": ExtResource("11_run_02")
+},
+{
 "duration": 1.0,
-"texture": ExtResource("8_run_03")
-}, {
+"texture": ExtResource("12_run_03")
+},
+{
 "duration": 1.0,
-"texture": ExtResource("9_run_04")
-}, {
+"texture": ExtResource("13_run_04")
+},
+{
 "duration": 1.0,
-"texture": ExtResource("10_run_05")
-}, {
+"texture": ExtResource("14_run_05")
+},
+{
 "duration": 1.0,
-"texture": ExtResource("11_run_06")
-}, {
+"texture": ExtResource("15_run_06")
+},
+{
 "duration": 1.0,
-"texture": ExtResource("12_run_07")
+"texture": ExtResource("16_run_07")
 }],
 "loop": true,
 "name": &"run",
@@ -119,184 +188,35 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("13_shoot_forward_00")
-}, {
+"texture": ExtResource("17_run_shoot_forward_00")
+},
+{
 "duration": 1.0,
-"texture": ExtResource("14_shoot_forward_01")
-}, {
+"texture": ExtResource("18_run_shoot_forward_01")
+},
+{
 "duration": 1.0,
-"texture": ExtResource("15_shoot_forward_02")
-}],
-"loop": false,
-"name": &"shoot_forward",
-"speed": 12.0
-}, {
-"frames": [{
+"texture": ExtResource("19_run_shoot_forward_02")
+},
+{
 "duration": 1.0,
-"texture": ExtResource("16_shoot_diag_up_00")
-}, {
+"texture": ExtResource("20_run_shoot_forward_03")
+},
+{
 "duration": 1.0,
-"texture": ExtResource("17_shoot_diag_up_01")
-}, {
+"texture": ExtResource("21_run_shoot_forward_04")
+},
+{
 "duration": 1.0,
-"texture": ExtResource("18_shoot_diag_up_02")
-}],
-"loop": false,
-"name": &"shoot_diag_up",
-"speed": 12.0
-}, {
-"frames": [{
+"texture": ExtResource("22_run_shoot_forward_05")
+},
+{
 "duration": 1.0,
-"texture": ExtResource("19_shoot_up_00")
-}, {
+"texture": ExtResource("23_run_shoot_forward_06")
+},
+{
 "duration": 1.0,
-"texture": ExtResource("20_shoot_up_01")
-}, {
-"duration": 1.0,
-"texture": ExtResource("21_shoot_up_02")
-}],
-"loop": false,
-"name": &"shoot_up",
-"speed": 12.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("22_jump_rise_00")
-}, {
-"duration": 1.0,
-"texture": ExtResource("23_jump_rise_01")
-}],
-"loop": false,
-"name": &"jump_rise",
-"speed": 12.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("24_jump_peak_00")
-}],
-"loop": false,
-"name": &"jump_peak",
-"speed": 1.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("25_jump_fall_00")
-}],
-"loop": false,
-"name": &"jump_fall",
-"speed": 1.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("26_jump_land_00")
-}],
-"loop": false,
-"name": &"jump_land",
-"speed": 1.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("27_air_shoot_diag_down_00")
-}, {
-"duration": 1.0,
-"texture": ExtResource("28_air_shoot_diag_down_01")
-}, {
-"duration": 1.0,
-"texture": ExtResource("29_air_shoot_diag_down_02")
-}],
-"loop": false,
-"name": &"air_shoot_diag_down",
-"speed": 12.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("30_air_shoot_down_00")
-}, {
-"duration": 1.0,
-"texture": ExtResource("31_air_shoot_down_01")
-}, {
-"duration": 1.0,
-"texture": ExtResource("32_air_shoot_down_02")
-}],
-"loop": false,
-"name": &"air_shoot_down",
-"speed": 12.0
-}, {
-"frames": [{
-"duration": 0.7,
-"texture": ExtResource("33_melee_00")
-}, {
-"duration": 1.0,
-"texture": ExtResource("34_melee_01")
-}, {
-"duration": 1.3,
-"texture": ExtResource("35_melee_02")
-}, {
-"duration": 1.0,
-"texture": ExtResource("36_melee_03")
-}],
-"loop": false,
-"name": &"melee",
-"speed": 18.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("37_hit_00")
-}, {
-"duration": 1.0,
-"texture": ExtResource("38_hit_01")
-}],
-"loop": false,
-"name": &"hit",
-"speed": 10.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("39_death_00")
-}, {
-"duration": 1.0,
-"texture": ExtResource("40_death_01")
-}, {
-"duration": 1.0,
-"texture": ExtResource("41_death_02")
-}, {
-"duration": 1.0,
-"texture": ExtResource("42_death_03")
-}, {
-"duration": 1.0,
-"texture": ExtResource("43_death_04")
-}, {
-"duration": 1.0,
-"texture": ExtResource("44_death_05")
-}],
-"loop": false,
-"name": &"death",
-"speed": 8.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("45_run_shoot_forward_00")
-}, {
-"duration": 1.0,
-"texture": ExtResource("46_run_shoot_forward_01")
-}, {
-"duration": 1.0,
-"texture": ExtResource("47_run_shoot_forward_02")
-}, {
-"duration": 1.0,
-"texture": ExtResource("48_run_shoot_forward_03")
-}, {
-"duration": 1.0,
-"texture": ExtResource("49_run_shoot_forward_04")
-}, {
-"duration": 1.0,
-"texture": ExtResource("50_run_shoot_forward_05")
-}, {
-"duration": 1.0,
-"texture": ExtResource("51_run_shoot_forward_06")
-}, {
-"duration": 1.0,
-"texture": ExtResource("52_run_shoot_forward_07")
+"texture": ExtResource("24_run_shoot_forward_07")
 }],
 "loop": true,
 "name": &"run_shoot_forward",
@@ -304,28 +224,35 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("53_run_shoot_diag_up_00")
-}, {
+"texture": ExtResource("25_run_shoot_diag_up_00")
+},
+{
 "duration": 1.0,
-"texture": ExtResource("54_run_shoot_diag_up_01")
-}, {
+"texture": ExtResource("26_run_shoot_diag_up_01")
+},
+{
 "duration": 1.0,
-"texture": ExtResource("55_run_shoot_diag_up_02")
-}, {
+"texture": ExtResource("27_run_shoot_diag_up_02")
+},
+{
 "duration": 1.0,
-"texture": ExtResource("56_run_shoot_diag_up_03")
-}, {
+"texture": ExtResource("28_run_shoot_diag_up_03")
+},
+{
 "duration": 1.0,
-"texture": ExtResource("57_run_shoot_diag_up_04")
-}, {
+"texture": ExtResource("29_run_shoot_diag_up_04")
+},
+{
 "duration": 1.0,
-"texture": ExtResource("58_run_shoot_diag_up_05")
-}, {
+"texture": ExtResource("30_run_shoot_diag_up_05")
+},
+{
 "duration": 1.0,
-"texture": ExtResource("59_run_shoot_diag_up_06")
-}, {
+"texture": ExtResource("31_run_shoot_diag_up_06")
+},
+{
 "duration": 1.0,
-"texture": ExtResource("60_run_shoot_diag_up_07")
+"texture": ExtResource("32_run_shoot_diag_up_07")
 }],
 "loop": true,
 "name": &"run_shoot_diag_up",
@@ -333,30 +260,389 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("61_run_shoot_diag_down_00")
-}, {
+"texture": ExtResource("33_run_shoot_up_00")
+},
+{
 "duration": 1.0,
-"texture": ExtResource("62_run_shoot_diag_down_01")
-}, {
+"texture": ExtResource("34_run_shoot_up_01")
+},
+{
 "duration": 1.0,
-"texture": ExtResource("63_run_shoot_diag_down_02")
-}, {
+"texture": ExtResource("35_run_shoot_up_02")
+},
+{
 "duration": 1.0,
-"texture": ExtResource("64_run_shoot_diag_down_03")
-}, {
+"texture": ExtResource("36_run_shoot_up_03")
+},
+{
 "duration": 1.0,
-"texture": ExtResource("65_run_shoot_diag_down_04")
-}, {
+"texture": ExtResource("37_run_shoot_up_04")
+},
+{
 "duration": 1.0,
-"texture": ExtResource("66_run_shoot_diag_down_05")
-}, {
+"texture": ExtResource("38_run_shoot_up_05")
+},
+{
 "duration": 1.0,
-"texture": ExtResource("67_run_shoot_diag_down_06")
-}, {
+"texture": ExtResource("39_run_shoot_up_06")
+},
+{
 "duration": 1.0,
-"texture": ExtResource("68_run_shoot_diag_down_07")
+"texture": ExtResource("40_run_shoot_up_07")
+}],
+"loop": true,
+"name": &"run_shoot_up",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("41_run_shoot_diag_down_00")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("42_run_shoot_diag_down_01")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("43_run_shoot_diag_down_02")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("44_run_shoot_diag_down_03")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("45_run_shoot_diag_down_04")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("46_run_shoot_diag_down_05")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("47_run_shoot_diag_down_06")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("48_run_shoot_diag_down_07")
 }],
 "loop": true,
 "name": &"run_shoot_diag_down",
 "speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("49_shoot_forward_00")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("50_shoot_forward_01")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("51_shoot_forward_02")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("52_shoot_forward_03")
+}],
+"loop": false,
+"name": &"shoot_forward",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("53_shoot_diag_up_00")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("54_shoot_diag_up_01")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("55_shoot_diag_up_02")
+}],
+"loop": false,
+"name": &"shoot_diag_up",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("56_shoot_up_00")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("57_shoot_up_01")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("58_shoot_up_02")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("59_shoot_up_03")
+}],
+"loop": false,
+"name": &"shoot_up",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("60_jump_rise_00")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("61_jump_rise_01")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("62_jump_rise_02")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("63_jump_rise_03")
+}],
+"loop": false,
+"name": &"jump_rise",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("64_jump_peak_00")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("65_jump_peak_01")
+}],
+"loop": false,
+"name": &"jump_peak",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("66_jump_fall_00")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("67_jump_fall_01")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("68_jump_fall_02")
+}],
+"loop": false,
+"name": &"jump_fall",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("69_jump_land_00")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("70_jump_land_01")
+}],
+"loop": false,
+"name": &"jump_land",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("71_air_shoot_diag_down_00")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("72_air_shoot_diag_down_01")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("73_air_shoot_diag_down_02")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("74_air_shoot_diag_down_03")
+}],
+"loop": false,
+"name": &"air_shoot_diag_down",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("75_air_shoot_down_00")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("76_air_shoot_down_01")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("77_air_shoot_down_02")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("78_air_shoot_down_03")
+}],
+"loop": false,
+"name": &"air_shoot_down",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("79_melee_00")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("80_melee_01")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("81_melee_02")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("82_melee_03")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("83_melee_04")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("84_melee_05")
+}],
+"loop": false,
+"name": &"melee",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("85_hit_00")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("86_hit_01")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("87_hit_02")
+}],
+"loop": false,
+"name": &"hit",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("88_death_00")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("89_death_01")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("90_death_02")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("91_death_03")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("92_death_04")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("93_death_05")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("94_death_06")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("95_death_07")
+}],
+"loop": false,
+"name": &"death",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("96_go_prone_00")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("97_go_prone_01")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("98_go_prone_02")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("99_go_prone_03")
+}],
+"loop": false,
+"name": &"go_prone",
+"speed": 22.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("100_prone_crawl_00")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("101_prone_crawl_01")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("102_prone_crawl_02")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("103_prone_crawl_03")
+}],
+"loop": true,
+"name": &"prone_crawl",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("104_prone_shoot_00")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("105_prone_shoot_01")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("106_prone_shoot_02")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("107_prone_shoot_03")
+}],
+"loop": false,
+"name": &"prone_shoot",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("108_get_up_00")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("109_get_up_01")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("110_get_up_02")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("111_get_up_03")
+}],
+"loop": false,
+"name": &"get_up",
+"speed": 22.0
 }]

@@ -13,8 +13,8 @@ The game's design and roadmap are in [docs/PLAN.md](docs/PLAN.md).
 
 Controls:
 
-- **Desktop:** A/D or the left/right arrow keys to run, Space (or K) to jump, J (or X) to fire; hold it to keep firing. Hold W or the up arrow to aim up (diagonally while running), and S or the down arrow in the air to shoot straight down; otherwise shots go ahead on the ground and diagonally down in the air. Next to an enemy (or a barricade), fire swings the wrench instead.
-- **Phone (twin sticks):** the left stick (anywhere on the left half) only moves: slide it to run, flick it up to jump. The right stick (anywhere on the right half) aims and fires: Rafi fires full auto while your thumb is down, in the direction it points, snapped to 8 ways (ahead, diagonal up, up, and in the air diagonal down and down; pointing back turns him around, so he can run one way and shoot the other). A JUMP button sits in the bottom-right corner too. Running while shooting plays the run-and-shoot frames. On desktop, clicking does the same, because mouse clicks are treated as touches.
+- **Desktop:** A/D or the left/right arrow keys to run, Space (or K) to jump, J (or X) to fire; hold it to keep firing. Hold W or the up arrow to aim up (diagonally while running), and S or the down arrow in the air to shoot straight down. On the ground, hold S, the down arrow or C to lie prone: A/D crawl, fire shoots ahead, let go to stand; otherwise shots go ahead on the ground and diagonally down in the air. Next to an enemy (or a barricade), fire swings the wrench instead.
+- **Phone (twin sticks):** the left stick (anywhere on the left half) only moves: slide it to run, flick it up to jump, hold it down to lie prone (lean it left or right to crawl, let go to stand). The right stick (anywhere on the right half) aims and fires: Rafi fires full auto while your thumb is down, in the direction it points, snapped to 8 ways (ahead, diagonal up, up, and in the air diagonal down and down; pointing back turns him around, so he can run one way and shoot the other). A JUMP button sits in the bottom-right corner too. Running while shooting plays the run-and-shoot frames. Lying prone, the right stick fires ahead whichever way it points (it still turns Rafi around). On desktop, clicking does the same, because mouse clicks are treated as touches.
 
 ### Web build
 
@@ -65,31 +65,36 @@ scripts/levels/barricade.gd       A checkpoint barricade Rafi has to shoot down
 scripts/levels/debris_burst.gd    Chunks and dust when something breaks
 scripts/enemies/background_crawler.gd   Climbs a far wall, then leaps into the street
 scripts/levels/test_level.gd      Draws the test ground
-scripts/ui/touch_move_stick.gd    Left stick: move_left / move_right, flick up to jump
+scripts/ui/touch_move_stick.gd    Left stick: move_left / move_right, flick up to jump, hold down for prone
 scripts/ui/touch_aim_stick.gd     Right stick: aims in 8 directions and fires while held
 scripts/ui/touch_button.gd        Round touch button that holds an input action
 ```
 
 ## Rafi's sprites
 
-Rafi is an `AnimatedSprite2D` using `rafi_frames.tres`. Every frame was cut out of the sheets in `assets/characters/rafi/source/`, with the green removed and the edges made crisp: idle and death from `rafi_sheet1_idle_run.jpg` and `rafi_sheet4_melee_hit_death.jpg`, shooting from `rafi_sheet2_shoot.jpg`, air shooting from `rafi_sheet3_jump.jpg`, and run, jump and melee from the redrawn `rafi_fix_run.jpg`, `rafi_fix_jump.jpg` and `rafi_fix_melee.jpg`. In all of them the revolver is in Rafi's near hand (the wrench takes that hand during melee).
+Rafi is an `AnimatedSprite2D` using `rafi_frames.tres`. Every frame was cut out of the six `rafi_v2_*.jpg` sheets in `assets/characters/rafi/source/` (movement, run, run-and-shoot, standing shots and melee, mid-air and run-up shots, prone), with the green removed and the edges made crisp. The older sheets stay there for reference.
 
-The sheets came at slightly different scales, so each sheet was resized to match the others by head size, with Rafi about 64 pixels tall standing. Every frame sits on the same 120x76 canvas with the feet on one line and the body centred, so switching animations never makes him jump. The sprite's offset puts the feet at the node's origin. Facing left is `flip_h`.
+Each sheet is scaled so a standing Rafi is 60 pixels tall. Upright frames sit on a 120x76 canvas and prone ones on 160x76, with the feet (or belly) on one line and the body centred, so switching animations never makes him jump. The run-and-shoot rows are lined up on the run row's legs. The sprite's offset puts the feet at the node's origin. Facing left is `flip_h`.
 
 | Animation | Frames | Speed (fps) | Loops |
 |---|---|---|---|
-| `idle` | 4 | 6 | yes |
+| `idle` | 8 | 8 | yes |
 | `run` | 8 | 12 | yes |
-| `shoot_forward`, `shoot_diag_up`, `shoot_up` | 3 each (aim, fire, recover) | 12 | no |
-| `jump_rise` | 2 (crouch, rise) | 12 | no |
-| `jump_peak`, `jump_fall`, `jump_land` | 1 each | | no |
-| `air_shoot_diag_down`, `air_shoot_down` | 3 each | 12 | no |
-| `run_shoot_forward`, `run_shoot_diag_up`, `run_shoot_diag_down` | 8 each, muzzle flash on every other frame | 12 | yes |
-| `melee` | 4 (short wind-up, longer impact) | about 0.22 s in total | no |
-| `hit` | 2 | 10 | no |
-| `death` | 6 | 8 | no |
+| `run_shoot_forward`, `run_shoot_diag_up`, `run_shoot_up`, `run_shoot_diag_down` | 8 each, same legs as `run` frame for frame, muzzle flash on every other frame | 12 | yes |
+| `shoot_forward` | 4 (aim, fire, recoil, smoke) | 14 | no |
+| `shoot_diag_up` | 3 (fire, hold, hold) | 14 | no |
+| `shoot_up` | 4 (aim, fire, hold, hold) | 14 | no |
+| `jump_rise` | 4 (push off, rising) | 14 | no |
+| `jump_peak`, `jump_fall`, `jump_land` | 2, 3, 2 | 10, 12, 14 | no |
+| `air_shoot_diag_down`, `air_shoot_down` | 4 each, legs tucked | 14 | no |
+| `melee` | 6 (wind up, swing, impact on frame 3, follow through, recover) | 20 | no |
+| `hit` | 3 | 12 | no |
+| `death` | 8, ending flat on the ground | 10 | no |
+| `go_prone`, `get_up` | 4 each | 22 | no |
+| `prone_crawl` | 4 | 9 | yes (paused on frame 0 when still) |
+| `prone_shoot` | 4 (aim, fire, recoil, settle) | 14 | no |
 
-The controller in `rafi.gd` plays idle, run, the jump frames (by vertical speed) and the landing frame. Firing aims as the Controls section describes. Standing still, a shot plays its shooting frames and plants Rafi's feet for them. Running on the ground while firing switches to the matching run-and-shoot row (ahead, diagonally up, or diagonally down at the hip; straight up while running uses the diagonal-up row), in step with the run's stride, and a bullet leaves from the muzzle on every frame with a flash. In the air the air-shooting frames play. When an enemy (or a barricade) is within reach in front of Rafi on the ground, firing swings the wrench (`melee`) instead; melee never has its own button. Reach is the `MeleeRange` area in front of him, and on the impact frame each thing in reach gets `take_hit()`. The run-and-shoot frames come from `rafi_run_shoot.jpg`, sized to match the run frames.
+The controller in `rafi.gd` plays idle, run, the jump frames (by vertical speed) and the landing frame. Firing aims as the Controls section describes. Standing still, a shot plays its shooting frames and plants Rafi's feet for them. Running on the ground while firing switches to the matching run-and-shoot row (ahead, diagonally up, steeply up when the stick points straight up, or diagonally down at the hip), carrying on from the same frame of the stride, and a bullet leaves from the muzzle on every frame with a flash. In the air the air-shooting frames play (shots ahead and upward borrow the standing frames until there are mid-air ones). Holding down on the ground drops Rafi prone: his body box shrinks to a strip along the ground, he crawls slowly, fires ahead only, and stands up when down is let go (or jumps straight from the ground). When an enemy (or a barricade) is within reach in front of Rafi on the ground, firing swings the wrench (`melee`) instead; melee never has its own button. Reach is the `MeleeRange` area in front of him, and on the impact frame each thing in reach gets `take_hit()`. All frames come from the six `rafi_v2_*.jpg` sheets in `source/`, cut by `rafi_v2.py` (kept with the setup tools) to a 60 px tall standing Rafi.
 
 Holding fire shoots every 0.14 s. Shots leave the gun on the flash frame of `shoot_forward` and `air_shoot_diag_down`. A jump can cut a ground shot short, so holding fire never pins Rafi down. A wrench hit counts as three bullets. Rafi runs at 130 px/s, and his animations play at 1.25x their listed speed (the sprite's `speed_scale`). He walks through enemies rather than bumping into them. When an enemy shot lands, Rafi plays `hit` and blinks for 0.8 s, during which further shots pass through. There are no lives yet.
 

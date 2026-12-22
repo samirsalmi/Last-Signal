@@ -2,46 +2,52 @@ class_name Rafi
 extends CharacterBody2D
 ## Rafi "Wrench", the playable junkyard mechanic, drawn as frame-by-frame sprites.
 ##
-## Every frame shares one 120x76 canvas with Rafi's feet at the node's origin,
-## so animations can switch without the sprite jumping. Facing left is a
+## Every frame is centred on Rafi with his feet (or belly, when prone) at the
+## node's origin: upright poses on a 120x76 canvas, prone ones on 160x76, so
+## animations can switch without the sprite jumping. Facing left is a
 ## horizontal flip.
 
 const BULLET_SCENE := preload("res://scenes/combat/bullet.tscn")
 ## Each shooting animation: where the bullet leaves the gun (read off the flash
-## in the art, relative to the feet, facing right) and which way it flies.
+## in the art, relative to the feet, facing right), which way it flies, and the
+## frame with the muzzle flash, when the bullet leaves.
 const SHOTS := {
-	&"shoot_forward": [Vector2(40.0, -50.0), Vector2(1.0, 0.0)],
-	&"shoot_diag_up": [Vector2(34.0, -64.0), Vector2(1.0, -1.0)],
-	&"shoot_up": [Vector2(12.0, -68.0), Vector2(0.0, -1.0)],
-	&"air_shoot_diag_down": [Vector2(24.0, -22.0), Vector2(1.0, 1.0)],
-	&"air_shoot_down": [Vector2(14.0, -6.0), Vector2(0.0, 1.0)],
+	&"shoot_forward": [Vector2(29.0, -47.0), Vector2(1.0, 0.0), 1],
+	&"shoot_diag_up": [Vector2(25.0, -57.0), Vector2(1.0, -1.0), 0],
+	&"shoot_up": [Vector2(13.0, -65.0), Vector2(0.0, -1.0), 1],
+	&"air_shoot_diag_down": [Vector2(17.0, -21.0), Vector2(1.0, 0.7), 1],
+	&"air_shoot_down": [Vector2(9.0, -6.0), Vector2(0.0, 1.0), 1],
+	&"prone_shoot": [Vector2(35.0, -12.0), Vector2(1.0, 0.0), 1],
 }
-## Running while firing: these loop in step with the run, and fire on every
-## other frame (the ones with a muzzle flash). Muzzle and direction as above.
+## Running while firing: these loop in step with the run (all rows share its
+## legs, frame for frame), and fire on every other frame (the ones with a
+## muzzle flash). Muzzle and direction as above.
 const RUN_SHOTS := {
-	&"run_shoot_forward": [Vector2(28.0, -48.0), Vector2(1.0, 0.0)],
-	&"run_shoot_diag_up": [Vector2(23.0, -61.0), Vector2(1.0, -1.0)],
-	&"run_shoot_diag_down": [Vector2(18.0, -24.0), Vector2(1.0, 0.55)],
+	&"run_shoot_forward": [Vector2(25.0, -47.0), Vector2(1.0, 0.0)],
+	&"run_shoot_diag_up": [Vector2(22.0, -61.0), Vector2(1.0, -1.0)],
+	&"run_shoot_up": [Vector2(17.0, -58.0), Vector2(0.25, -1.0)],
+	&"run_shoot_diag_down": [Vector2(16.0, -25.0), Vector2(1.0, 0.55)],
 }
-## Ground shots that plant Rafi's feet while they play.
-const PLANTED := [&"shoot_forward", &"shoot_diag_up", &"shoot_up", &"melee", &"hit"]
+## Actions that keep Rafi still while they play.
+const PLANTED := [&"shoot_forward", &"shoot_diag_up", &"shoot_up", &"melee", &"hit",
+	&"prone_shoot", &"go_prone", &"get_up"]
 
 ## Physics layers (bit values): world 1, enemies 4.
 const SHOT_MASK := 1 | 4
 
 @export var run_speed: float = 130.0
+## Crawling speed while prone.
+@export var crawl_speed: float = 45.0
 @export var jump_velocity: float = -380.0
 @export var gravity: float = 1150.0
 ## How long the landing frame shows after touching down.
-@export var land_time: float = 0.1
+@export var land_time: float = 0.14
 ## Vertical speed (px/s) under which the jump counts as at its peak.
 @export var peak_band: float = 110.0
 ## The melee frame where the wrench connects (0-based).
-@export var melee_impact_frame: int = 2
+@export var melee_impact_frame: int = 3
 ## A wrench hit counts as this many bullets.
 @export var melee_damage: int = 3
-## The frame of a shooting animation where the bullet leaves the gun (0-based).
-@export var fire_frame: int = 1
 @export var bullet_speed: float = 420.0
 ## Seconds a shot flies: just past the edge of the screen, so nothing off
 ## screen gets hit.
@@ -59,15 +65,25 @@ var _land_timer: float = 0.0
 var _was_on_floor: bool = true
 var _invulnerable: float = 0.0
 var _fire_cooldown: float = 0.0
+## Lying flat: holding the left stick down (or the down key) on the ground.
+var _prone: bool = false
+var _switching_rows: bool = false
+var _stand_size: Vector2
+var _stand_position: Vector2
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 ## Reach of the wrench, in front of Rafi. Mirrors with the facing.
 @onready var melee_range: Area2D = $MeleeRange
+@onready var body_shape: CollisionShape2D = $CollisionShape2D
 
 
 func _ready() -> void:
 	sprite.animation_finished.connect(_on_animation_finished)
 	sprite.frame_changed.connect(_on_frame_changed)
+	# Own copy of the shape, so lying down doesn't change other Rafis.
+	body_shape.shape = body_shape.shape.duplicate()
+	_stand_size = (body_shape.shape as RectangleShape2D).size
+	_stand_position = body_shape.position
 
 
 func _physics_process(delta: float) -> void:
@@ -88,13 +104,18 @@ func _physics_process(delta: float) -> void:
 	elif not is_zero_approx(direction):
 		_set_facing(1 if direction > 0.0 else -1)
 
+	_update_prone(on_floor)
+
 	# Running cuts a standing shot short, so he can run and gun.
-	if on_floor and not is_zero_approx(direction) and _action in SHOTS:
+	if on_floor and not _prone and not is_zero_approx(direction) and _action in SHOTS:
 		_action = &""
 
 	# A jump can cut a ground shot short, so holding fire never pins Rafi down.
 	var can_jump := _action == &"" or (_action in SHOTS and on_floor)
+	if _prone and _action in [&"", &"prone_shoot"]:
+		can_jump = true
 	if Input.is_action_just_pressed("jump") and on_floor and can_jump:
+		_set_prone(false)
 		velocity.y = jump_velocity
 		_action = &""
 		_play(&"jump_rise", true)
@@ -105,7 +126,8 @@ func _physics_process(delta: float) -> void:
 
 	# Plant the feet while firing, swinging or reeling on the ground (no separate upper body yet).
 	var busy_on_ground := on_floor and _action in PLANTED
-	velocity.x = 0.0 if busy_on_ground else direction * run_speed
+	var speed := crawl_speed if _prone else run_speed
+	velocity.x = 0.0 if busy_on_ground else direction * speed
 
 	move_and_slide()
 	on_floor = is_on_floor()
@@ -120,8 +142,45 @@ func _physics_process(delta: float) -> void:
 	_update_animation(on_floor, direction)
 
 
+## Holding down on the ground drops Rafi flat; letting go stands him up.
+## Getting down and up play their own short animations.
+func _update_prone(on_floor: bool) -> void:
+	var want := on_floor and Input.is_action_pressed("prone")
+	if want and not _prone and _action in [&"", &"shoot_forward", &"shoot_diag_up", &"shoot_up"]:
+		_set_prone(true)
+		_start_action(&"go_prone")
+	elif not want and _prone and _action in [&"", &"prone_shoot"]:
+		_set_prone(false)
+		if on_floor:
+			_start_action(&"get_up")
+
+
+## Lying flat makes Rafi a low target: his body box shrinks to a strip along
+## the ground.
+func _set_prone(value: bool) -> void:
+	if _prone == value:
+		return
+	_prone = value
+	var rect := body_shape.shape as RectangleShape2D
+	if _prone:
+		rect.size = Vector2(_stand_size.y * 0.7, 16.0)
+		body_shape.position = Vector2(0.0, -8.0)
+	else:
+		rect.size = _stand_size
+		body_shape.position = _stand_position
+
+
 func _update_animation(on_floor: bool, direction: float) -> void:
 	if _action != &"":
+		return
+	if _prone:
+		# Crawl while moving; otherwise hold still on the crawl's first frame.
+		_play(&"prone_crawl")
+		if is_zero_approx(direction):
+			sprite.pause()
+			sprite.frame = 0
+		elif not sprite.is_playing():
+			sprite.play()
 		return
 	if not on_floor:
 		if velocity.y < -peak_band:
@@ -138,58 +197,36 @@ func _update_animation(on_floor: bool, direction: float) -> void:
 		_play(&"idle")
 
 
-## Which run-and-shoot row matches the aim: diagonally up (also for straight
-## up, since there is no running pose for it), diagonally down, or ahead.
+## Which run-and-shoot row matches the aim: diagonally up, up (the stick
+## pointing straight up), diagonally down, or ahead. With keys, up while
+## running aims diagonally up.
 func _run_shot() -> StringName:
 	var aim := Input.get_axis("aim_up", "aim_down")
 	if aim < -0.5:
+		var stick := Input.is_action_pressed("aim_stick")
+		if stick and is_zero_approx(Input.get_axis("aim_left", "aim_right")):
+			return &"run_shoot_up"
 		return &"run_shoot_diag_up"
 	if aim > 0.5:
 		return &"run_shoot_diag_down"
 	return &"run_shoot_forward"
 
 
-## Where each frame sits in the stride, from 0 (legs passing, right after
-## a step) to 1. The run row and the run-and-shoot rows were drawn with their
-## legs on different frames, so switching by frame number made the legs jump.
-## Switching by stride position keeps the step going.
-const RUN_PHASE := [0.875, 0.0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75]
-const RUN_SHOT_PHASE := [0.8, 0.9, 0.0, 0.167, 0.333, 0.5, 0.6, 0.7]
-
-
 ## Switches between the run and the run-and-shoot rows without the legs
-## skipping: the new row picks up at the same point of the stride.
+## skipping: every row is drawn with the same legs on the same frames, so the
+## new row carries on from the same frame.
 func _play_run(anim: StringName) -> void:
 	if sprite.animation == anim:
 		return
-	var from: StringName = sprite.animation
-	var in_stride := from == &"run" or from in RUN_SHOTS
+	var in_stride := sprite.animation == &"run" or sprite.animation in RUN_SHOTS
 	var frame := sprite.frame
 	var progress := sprite.frame_progress
+	# Switching rows isn't a new muzzle flash: don't fire on the way.
+	_switching_rows = true
 	sprite.play(anim)
 	if in_stride:
-		if from in RUN_SHOTS and anim in RUN_SHOTS:
-			# Same legs in every run-and-shoot row: only the arms change.
-			sprite.set_frame_and_progress(frame, progress)
-			return
-		var phase := _stride_phase(from, frame, progress)
-		var table: Array = RUN_PHASE if anim == &"run" else RUN_SHOT_PHASE
-		var best := 0
-		var best_gap := 2.0
-		for i in table.size():
-			var gap := fposmod(phase - table[i], 1.0)
-			if gap < best_gap:
-				best_gap = gap
-				best = i
-		var span := fposmod(float(table[(best + 1) % table.size()]) - float(table[best]), 1.0)
-		sprite.set_frame_and_progress(best, clampf(best_gap / span, 0.0, 0.99))
-
-
-func _stride_phase(anim: StringName, frame: int, progress: float) -> float:
-	var table: Array = RUN_PHASE if anim == &"run" else RUN_SHOT_PHASE
-	var here: float = table[frame]
-	var next: float = table[(frame + 1) % table.size()]
-	return fposmod(here + fposmod(next - here, 1.0) * progress, 1.0)
+		sprite.set_frame_and_progress(frame, progress)
+	_switching_rows = false
 
 
 ## Fire button: a quick wrench hit when an enemy is within reach in front,
@@ -205,9 +242,13 @@ func _stride_phase(anim: StringName, frame: int, progress: float) -> float:
 ## ground, the run-and-shoot frames take over and fire on their muzzle-flash
 ## frames (see _update_animation), so here only the wrench can cut in.
 func _fire(on_floor: bool, moving: bool) -> void:
-	if _action == &"melee" or _action == &"hit":
+	if _action in [&"melee", &"hit", &"go_prone", &"get_up"]:
 		return
 	_fire_cooldown = fire_interval
+	if _prone:
+		# Lying flat, Rafi can only fire ahead, whichever way the stick points.
+		_start_action(&"prone_shoot")
+		return
 	var shot := _pick_shot(on_floor, moving)
 	if shot == &"melee":
 		_start_action(&"melee")
@@ -216,6 +257,7 @@ func _fire(on_floor: bool, moving: bool) -> void:
 	else:
 		# Every shot shows the gun firing. In the air there are only downward
 		# shooting frames, so ahead and upward shots borrow the standing ones.
+		# _start_action fires at once when the flash is on the first frame.
 		_start_action(shot)
 
 
@@ -258,9 +300,9 @@ func _on_frame_changed() -> void:
 		for enemy in _enemies_in_reach():
 			if enemy.has_method("take_hit"):
 				enemy.take_hit(self, melee_damage)
-	elif sprite.frame == fire_frame and sprite.animation in SHOTS:
+	elif sprite.animation in SHOTS and sprite.frame == SHOTS[sprite.animation][2] and sprite.frame > 0:
 		_shoot_now(sprite.animation)
-	elif sprite.animation in RUN_SHOTS and sprite.frame % 2 == 0:
+	elif sprite.animation in RUN_SHOTS and sprite.frame % 2 == 0 and not _switching_rows:
 		if Input.is_action_pressed("shoot"):
 			var run_shot: Array = RUN_SHOTS[sprite.animation]
 			var side := Vector2(facing, 1.0)
@@ -290,12 +332,16 @@ func take_hit(_from: Node = null, _damage: int = 1) -> void:
 	if _invulnerable > 0.0:
 		return
 	_invulnerable = invulnerable_time
-	_start_action(&"hit")
+	# Flat on the ground he only blinks; standing, he reels.
+	if not _prone:
+		_start_action(&"hit")
 
 
 func _start_action(anim: StringName) -> void:
 	_action = anim
 	_play(anim, true)
+	if anim in SHOTS and SHOTS[anim][2] == 0:
+		_shoot_now(anim)
 
 
 func _play(anim: StringName, restart: bool = false) -> void:

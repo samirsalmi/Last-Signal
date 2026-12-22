@@ -2,8 +2,9 @@ extends Control
 ## Floating thumb stick for moving, on the left half of the screen.
 ##
 ## Put a finger down anywhere on the left half and slide it left or right to
-## run; flick it up to jump. It only moves: aiming and firing are the right
-## stick's. It presses move_left / move_right and jump, so the character script
+## run; flick it up to jump, hold it down to lie prone (and crawl by leaning it
+## left or right). It only moves: aiming and firing are the right stick's. It
+## presses move_left / move_right, jump and prone, so the character script
 ## reads touch and keyboard the same way.
 
 ## How far the knob can travel from where the finger first landed, in pixels.
@@ -12,6 +13,8 @@ extends Control
 @export_range(0.0, 0.9) var dead_zone: float = 0.2
 ## Fraction of the radius the finger has to move up to jump.
 @export_range(0.0, 0.95) var jump_zone: float = 0.6
+## Fraction of the radius the finger has to move down to go prone.
+@export_range(0.0, 0.95) var prone_zone: float = 0.6
 ## Where a faint resting stick is drawn as a hint while nobody touches it.
 @export var hint_position: Vector2 = Vector2(80, 290)
 
@@ -64,6 +67,10 @@ func _apply_axis() -> void:
 		Input.action_press("jump")
 	else:
 		Input.action_release("jump")
+	if (_knob.y - _origin.y) / radius > prone_zone:
+		Input.action_press("prone")
+	else:
+		Input.action_release("prone")
 	var axis := (_knob.x - _origin.x) / radius
 	if absf(axis) < dead_zone:
 		Input.action_release("move_left")
@@ -82,6 +89,7 @@ func _release_actions() -> void:
 	Input.action_release("move_left")
 	Input.action_release("move_right")
 	Input.action_release("jump")
+	Input.action_release("prone")
 	queue_redraw()
 
 
