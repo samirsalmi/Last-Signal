@@ -19,14 +19,14 @@ const SHOTS := {
 	&"air_shoot_down": [Vector2(9.0, -6.0), Vector2(0.0, 1.0), 1],
 	&"prone_shoot": [Vector2(35.0, -12.0), Vector2(1.0, 0.0), 1],
 }
-## Running while firing: these loop in step with the run (all rows share its
-## legs, frame for frame), and fire on every other frame (the ones with a
+## Running while firing: these loop in step with the run (all rows share the
+## same 12-frame legs, frame for frame), and fire on every other frame (the ones with a
 ## muzzle flash). Muzzle and direction as above.
 const RUN_SHOTS := {
-	&"run_shoot_forward": [Vector2(25.0, -47.0), Vector2(1.0, 0.0)],
-	&"run_shoot_diag_up": [Vector2(22.0, -61.0), Vector2(1.0, -1.0)],
-	&"run_shoot_up": [Vector2(17.0, -58.0), Vector2(0.25, -1.0)],
-	&"run_shoot_diag_down": [Vector2(16.0, -25.0), Vector2(1.0, 0.55)],
+	&"run_shoot_forward": [Vector2(29.5, -47.0), Vector2(1.0, 0.0)],
+	&"run_shoot_diag_up": [Vector2(25.0, -58.0), Vector2(1.0, -1.0)],
+	&"run_shoot_up": [Vector2(20.0, -57.0), Vector2(0.25, -1.0)],
+	&"run_shoot_diag_down": [Vector2(17.5, -24.0), Vector2(1.0, 0.55)],
 }
 ## Actions that keep Rafi still while they play.
 const PLANTED := [&"shoot_forward", &"shoot_diag_up", &"shoot_up", &"melee", &"hit",
@@ -227,6 +227,9 @@ func _play_run(anim: StringName) -> void:
 	if in_stride:
 		sprite.set_frame_and_progress(frame, progress)
 	_switching_rows = false
+	if not in_stride and anim in RUN_SHOTS:
+		# Starting to run while already firing: the first shot goes at once.
+		_on_frame_changed()
 
 
 ## Fire button: a quick wrench hit when an enemy is within reach in front,
