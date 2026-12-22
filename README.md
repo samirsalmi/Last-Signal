@@ -74,13 +74,13 @@ scripts/ui/touch_button.gd        Round touch button that holds an input action
 
 Rafi is an `AnimatedSprite2D` using `rafi_frames.tres`. Every frame was cut out of the six `rafi_v2_*.jpg` sheets in `assets/characters/rafi/source/` (movement, run, run-and-shoot, standing shots and melee, mid-air and run-up shots, prone), with the green removed and the edges made crisp. The older sheets stay there for reference.
 
-Each sheet is scaled so a standing Rafi is 60 pixels tall. Upright frames sit on a 120x76 canvas and prone ones on 160x76, with the feet (or belly) on one line and the body centred, so switching animations never makes him jump. Every run row (plain and shooting) uses the legs of the movement sheet's 12-frame run, scaled to match by head size, with the upper body, arms and gun from the 8-frame run sheets joined at the belt (`rafi_run12.py`), because the 8-frame sheets only swap between two leg poses. The sprite's offset puts the feet at the node's origin. Facing left is `flip_h`.
+Each sheet is scaled so a standing Rafi is 60 pixels tall. Upright frames sit on a 120x76 canvas and prone ones on 160x76, with the feet (or belly) on one line and the body centred, so switching animations never makes him jump. Every run row (plain and shooting) uses the same legs: the four clearly different leg poses of the movement sheet's 12-frame run, in stride order (foot lands, passes under the body, pushes off behind, knee comes through) and played twice (`rafi_legs.py`), scaled to match by head size. The upper body, arms and gun come from the 8-frame run sheets, joined at the belt (`rafi_run12.py`). The generated run sheets repeat the same two or three leg poses, so they couldn't be used as they were. The sprite's offset puts the feet at the node's origin. Facing left is `flip_h`.
 
 | Animation | Frames | Speed (fps) | Loops |
 |---|---|---|---|
 | `idle` | 8 | 8 | yes |
-| `run` | 12 | 14 | yes |
-| `run_shoot_forward`, `run_shoot_diag_up`, `run_shoot_up`, `run_shoot_diag_down` | 12 each, same legs as `run` frame for frame, muzzle flash on every other frame | 14 | yes |
+| `run` | 8 (four leg poses, twice) | 14 | yes |
+| `run_shoot_forward`, `run_shoot_diag_up`, `run_shoot_up`, `run_shoot_diag_down` | 8 each, same legs as `run` frame for frame, muzzle flash on every other frame | 14 | yes |
 | `shoot_forward` | 4 (aim, fire, recoil, smoke) | 14 | no |
 | `shoot_diag_up` | 3 (fire, hold, hold) | 14 | no |
 | `shoot_up` | 4 (aim, fire, hold, hold) | 14 | no |
